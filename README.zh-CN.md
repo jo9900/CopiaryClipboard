@@ -31,10 +31,6 @@
 首版支持文字和链接，不保留富文本样式，不保存图片或文件。单条文本最多 1 MiB，
 约每 0.6 秒检查一次，过于快速的连续复制可能遗漏；暂停和退出期间不收录。
 
-## 开发和发布
+## 获取
 
-用 Xcode 16 或更新版本打开 `ClipNest.xcodeproj`，运行 ClipNest scheme。
-没有第三方运行时依赖。完整构建、测试命令和目录说明见 [README](README.md)。
-
-计划免费上架 Mac App Store，当前尚未发布。上架仍需开发者账号、分发签名和 Apple
-审核，具体步骤见 [上架准备](docs/app-store.md)。
+已在 Mac App Store 免费上架。隐私说明见 [Privacy](docs/privacy.md)。
