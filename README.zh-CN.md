@@ -33,4 +33,4 @@
 
 ## 获取
 
-计划在 Mac App Store 免费提供，目前尚未上架。隐私说明见 [Privacy](docs/privacy.md)。
+已在 Mac App Store 免费上架。隐私说明见 [Privacy](docs/privacy.md)。

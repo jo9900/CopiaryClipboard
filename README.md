@@ -64,4 +64,4 @@ stored as local JSON, not separately encrypted. See [Privacy](docs/privacy.md).
 
 ## Availability
 
-Copiary Clipboard will be free on the Mac App Store. It is not available there yet.
+Copiary Clipboard is available for free on the Mac App Store.
