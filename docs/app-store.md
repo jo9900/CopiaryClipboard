@@ -1,7 +1,7 @@
 # Mac App Store preparation
 
-Status as of September 15, 2026: version 1.0.0 (build 2) **submitted to App Review**
-and **Waiting for Review**. It is not yet approved or available on the App Store.
+Status as of December 18, 2026: version 1.0.1 (build 3) is **available on the Mac App
+Store**. Version 1.0.0 (build 2) was the first release, in September 2026.
 App Store Connect app ID: `6812302284`. Distribution signing and upload succeeded with the owner's team.
 
 Prepared in App Store Connect: English metadata, two current screenshots, Productivity
@@ -38,7 +38,7 @@ screenshots, and submit the new build with that metadata.
 | --- | --- |
 | Name | Copiary Clipboard (renamed from "ClipNest — Clipboard History" in November 2026 after EU trademark complaint APP287962-F) |
 | Subtitle | A home for your last 20 copies |
-| Version / build | 1.0.0 / 2 |
+| Version / build | 1.0.1 / 3 |
 | Bundle ID | com.jo9900.ClipNest |
 | Category | Productivity |
 | Minimum macOS | 13.0 |
