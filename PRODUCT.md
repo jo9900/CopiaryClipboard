@@ -19,6 +19,9 @@ The owner also wants a public GitHub repository under jo9900 and a free Mac App 
 
 - Centered, fixed history panel; select an entry to copy it and dismiss; Escape dismisses.
 - Keep the latest 20 entries, evict the oldest, and clear all immediately without a confirmation.
+  Up to 20 pinned entries are kept apart; only when some exist does clearing offer a choice.
+- No automatic paste into other apps: it needs event posting access, and App Review has rejected
+  clipboard managers for it (guideline 2.4.5).
 - Rows show content and type; no ticking timestamp or countdown.
 - Optional launch at login. Keep source files small and responsibilities separate.
 - Confirmed name and content scope: Copiary Clipboard (formerly ClipNest; renamed November 2026 because of an EU trademark conflict), text and links. Do not reintroduce "ClipNest" in any user-facing text or store metadata.
