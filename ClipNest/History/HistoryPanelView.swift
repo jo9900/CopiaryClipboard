@@ -121,6 +121,9 @@ struct HistoryPanelView: View {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
             TextField("Search your clipboard", text: $selection.query)
                 .textFieldStyle(.plain).focused($searchFocused)
+                // In a right-to-left environment the field ignores its alignment, so align it in a left-to-right one.
+                .multilineTextAlignment(layoutDirection == .rightToLeft ? .trailing : .leading)
+                .environment(\.layoutDirection, .leftToRight)
                 .accessibilityLabel("Search clipboard history")
                 .onSubmit { if let entry = selection.selected(in: store.entries) { actions.copy(entry, nil) } }
             Text("\(store.recent.count)/20").font(.system(size: 11).monospacedDigit()).foregroundStyle(.secondary)
