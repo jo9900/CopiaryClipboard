@@ -11,9 +11,23 @@ final class PreviewFixture {
     private let suite = "com.jo9900.ClipNest.Preview"
     private let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
 
+    /// Store listing content from docs/store, passed as JSON so the sandboxed app needs no file access.
+    private struct Listing: Decodable {
+        let sampleClips: [String]
+        let samplePins: [String]
+        let sampleQuery: String
+    }
+
+    private let listing = ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW_LISTING"]
+        .flatMap { try? JSONDecoder().decode(Listing.self, from: Data($0.utf8)) }
+
+    var query: String { listing?.sampleQuery ?? "copiary" }
+
     init() {
-        if ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW_APPEARANCE"] == "light" {
-            NSApp.appearance = NSAppearance(named: .aqua)
+        switch ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW_APPEARANCE"] {
+        case "light": NSApp.appearance = NSAppearance(named: .aqua)
+        case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
+        default: break
         }
         store = HistoryStore(fileURL: directory.appendingPathComponent("history.json"))
         defaults = UserDefaults(suiteName: suite)!
@@ -21,6 +35,14 @@ final class PreviewFixture {
         monitor = ClipboardMonitor(store: store, pasteboard: pasteboard, defaults: defaults)
         if ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"] != "empty" {
             monitor.enable()
+            if let listing {
+                for text in listing.samplePins {
+                    store.add(text)
+                    if let entry = store.recent.first { store.togglePin(entry.id) }
+                }
+                listing.sampleClips.reversed().forEach { store.add($0) }
+                return
+            }
             let samples = [
                 String(repeating: "An early sentence. ", count: 20) + "Copiary shows the part that matches.",
                 "Best regards,\nThe Copiary Team",

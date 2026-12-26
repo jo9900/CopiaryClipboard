@@ -1,0 +1,36 @@
+{
+  "ui": "pt-BR",
+  "name": "Copiary Clipboard",
+  "subtitle": "Histórico do que você copia",
+  "promotionalText": "Novidades da 1.1: fixe o que você mais usa, copie com ⌘1 a ⌘9 e escolha apps para ignorar.",
+  "description": "O Copiary Clipboard guarda os últimos 20 textos e links que você copiou, caso precise deles de novo.\n\nPressione ⌥⌘V, escolha um item e cole com ⌘V. O atalho pode ser alterado.\n\nO QUE ELE FAZ\n• Fixa o que você cola sempre, como um endereço, uma assinatura ou um comando. Até 20 itens.\n• Copia qualquer um dos nove primeiros com ⌘1 a ⌘9.\n• Busca no histórico, mostra textos longos por inteiro e abre links.\n• Copia sem espaços sobrando, em uma linha só, em maiúsculas ou em minúsculas.\n• Ignora os apps que você escolher e permite pausar o registro.\n\nO QUE ELE NÃO FAZ\n• Não salva imagens, arquivos nem formatação.\n• Não cola por você. É preciso pressionar ⌘V.\n\nPRIVACIDADE\nO histórico fica no seu Mac. Sem conta, sem acesso à rede e sem coleta de dados. O que outros apps marcam como privado é ignorado. Outros textos sensíveis ainda podem ser salvos, então adicione seu gerenciador de senhas aos apps ignorados.\n\nGratuito e de código aberto. Requer macOS 13 ou posterior.",
+  "keywords": "área de transferência,histórico,copiar,colar,fixar,texto,links,barra de menus,atalho,clipboard",
+  "whatsNew": "• Fixe até 20 itens no topo da lista\n• Copie com ⌘1 a ⌘9\n• Leia o texto completo antes de usar\n• Escolha seu próprio atalho\n• Escolha apps para ignorar\n• Corrigido: a cópia mais recente podia não aparecer ao abrir o painel logo em seguida\n• Corrigido: copiar arquivos no Finder salvava os nomes como texto",
+  "captions": [
+    {
+      "title": "Copiou antes? Ainda está aqui.",
+      "text": "Seus últimos 20 textos e links, a um atalho de distância."
+    },
+    {
+      "title": "Encontre com uma palavra.",
+      "text": "Ela aparece destacada, mesmo no meio de um texto longo."
+    },
+    {
+      "title": "Leia antes de colar.",
+      "text": "Pressione ⌘Y para ver o texto completo."
+    }
+  ],
+  "sampleClips": [
+    "Assuntos de quinta\n\n1. Revisar o orçamento\n2. Escolher fotos para a página nova\n3. Decidir quem leva o café",
+    "https://www.example.com/tickets/1042",
+    "#0F9D8A",
+    "O trem sai às 9h12 da plataforma 4.",
+    "git log --oneline -10",
+    "Dois ingressos para quinta, por favor."
+  ],
+  "samplePins": [
+    "Rua do Jardim, 12\nCidade Exemplo",
+    "Um abraço,\nAlex"
+  ],
+  "sampleQuery": "quinta"
+}

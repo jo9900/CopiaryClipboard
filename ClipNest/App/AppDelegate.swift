@@ -62,13 +62,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         switch ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"] {
         case "detail": if let entry = store.recent.first { panel.preview(entry) }
         case "settings": openSettings()
-        case "search": panel.selection.query = "copiary"
+        case "search": panel.selection.query = preview?.query ?? ""
         case "many":
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 guard let self else { return }
                 self.panel.selection.selectedID = self.store.entries.last?.id
             }
         default: break
+        }
+        if ProcessInfo.processInfo.environment["CLIPNEST_CAPTURE"] != nil {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                self?.panel.writeImage(to: .standardOutput)
+                NSApp.terminate(nil)
+            }
         }
         #endif
     }

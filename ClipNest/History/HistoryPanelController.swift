@@ -118,6 +118,20 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
         selection.isPreviewing = true
     }
 
+    #if DEBUG
+    /// Draws the panel's own view into a PNG. Nothing on the screen is captured.
+    func writeImage(to file: FileHandle, scale: Int = 3) {
+        guard let view = panel.contentView,
+              let image = NSBitmapImageRep(
+                bitmapDataPlanes: nil, pixelsWide: Int(view.bounds.width) * scale,
+                pixelsHigh: Int(view.bounds.height) * scale, bitsPerSample: 8, samplesPerPixel: 4,
+                hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return }
+        image.size = view.bounds.size
+        view.cacheDisplay(in: view.bounds, to: image)
+        if let data = image.representation(using: .png, properties: [:]) { file.write(data) }
+    }
+    #endif
+
     private func copy(_ entry: HistoryEntry, as transform: TextTransform? = nil) {
         if monitor.copy(entry, as: transform) { dismiss() }
     }

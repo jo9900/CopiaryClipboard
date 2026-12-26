@@ -1,0 +1,36 @@
+{
+  "ui": "es",
+  "name": "Copiary Clipboard",
+  "subtitle": "Historial del portapapeles",
+  "promotionalText": "Novedades de la 1.1: fija lo que más usas, copia con ⌘1 a ⌘9 y elige qué apps no quieres registrar.",
+  "description": "Copiary Clipboard guarda los últimos 20 textos y enlaces que has copiado, por si los vuelves a necesitar.\n\nPulsa ⌥⌘V, elige uno y pégalo con ⌘V. Puedes cambiar el atajo.\n\nQUÉ HACE\n• Fija lo que pegas a menudo, como una dirección, una firma o un comando. Hasta 20.\n• Copia cualquiera de los nueve primeros con ⌘1 a ⌘9.\n• Busca en el historial, lee un texto largo completo o abre un enlace.\n• Copia sin espacios sobrantes, en una sola línea o en mayúsculas o minúsculas.\n• Elige apps que no quieres registrar o pausa el registro.\n\nQUÉ NO HACE\n• No guarda imágenes, archivos ni formato.\n• No pega por ti. Tienes que pulsar ⌘V.\n\nPRIVACIDAD\nEl historial se queda en tu Mac. No hay cuenta, ni conexión a internet, ni recogida de datos. Se omite lo que otras apps marcan como privado. Otros textos delicados sí pueden guardarse, así que añade tu gestor de contraseñas a las apps ignoradas.\n\nGratis y de código abierto. Requiere macOS 13 o posterior.",
+  "keywords": "portapapeles,historial,copiar,pegar,fijar,texto,enlaces,barra de menús,atajo,clipboard",
+  "whatsNew": "• Fija hasta 20 elementos en la parte superior\n• Copia con ⌘1 a ⌘9\n• Lee el texto completo antes de usarlo\n• Elige tu propio atajo\n• Elige apps que no quieres registrar\n• Corregido: si abrías el panel justo después de copiar, podía faltar lo último\n• Corregido: al copiar archivos en el Finder, se guardaban sus nombres como texto",
+  "captions": [
+    {
+      "title": "Lo que copiaste antes sigue aquí.",
+      "text": "Tus últimos 20 textos y enlaces, a un atajo de distancia."
+    },
+    {
+      "title": "Encuéntralo con una palabra.",
+      "text": "Verás la coincidencia marcada, incluso en un texto largo."
+    },
+    {
+      "title": "Léelo antes de pegarlo.",
+      "text": "Pulsa ⌘Y para ver el texto completo."
+    }
+  ],
+  "sampleClips": [
+    "Temas para el jueves\n\n1. Revisar el presupuesto\n2. Elegir fotos para la página nueva\n3. Decidir quién trae el café",
+    "https://www.example.com/tickets/1042",
+    "#0F9D8A",
+    "El tren sale a las 9:12 del andén 4.",
+    "git log --oneline -10",
+    "Dos entradas para el jueves, por favor."
+  ],
+  "samplePins": [
+    "Calle del Jardín, 12\nVilla Ejemplo",
+    "Un saludo,\nÁlex"
+  ],
+  "sampleQuery": "jueves"
+}

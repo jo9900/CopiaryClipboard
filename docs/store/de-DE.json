@@ -1,0 +1,36 @@
+{
+  "ui": "de",
+  "name": "Copiary Clipboard",
+  "subtitle": "Verlauf der Zwischenablage",
+  "promotionalText": "Neu in 1.1: Häufig Genutztes anheften, mit ⌘1 bis ⌘9 kopieren und Apps ausschließen.",
+  "description": "Copiary Clipboard merkt sich die letzten 20 Texte und Links, die du kopiert hast. So kannst du sie später noch einmal verwenden.\n\nDrücke ⌥⌘V, wähle einen Eintrag und setze ihn mit ⌘V ein. Den Kurzbefehl kannst du ändern.\n\nWAS DIE APP KANN\n• Hefte an, was du oft brauchst, etwa eine Adresse, eine Signatur oder einen Befehl. Bis zu 20 Einträge.\n• Kopiere einen der ersten neun Einträge mit ⌘1 bis ⌘9.\n• Durchsuche den Verlauf, lies lange Texte ganz oder öffne einen Link.\n• Kopiere ohne überflüssige Leerzeichen, in einer Zeile oder in Groß- oder Kleinbuchstaben.\n• Schließe Apps aus oder pausiere die Aufzeichnung.\n\nWAS SIE NICHT KANN\n• Bilder, Dateien und Formatierungen werden nicht gespeichert.\n• Sie setzt nichts für dich ein. ⌘V drückst du selbst.\n\nDATENSCHUTZ\nDer Verlauf bleibt auf deinem Mac. Kein Account, kein Netzwerkzugriff, keine Datenerfassung. Was andere Apps als privat markieren, wird übersprungen. Andere vertrauliche Texte können trotzdem gespeichert werden. Nimm deshalb deinen Passwortmanager in die ignorierten Apps auf.\n\nKostenlos und Open Source. Benötigt macOS 13 oder neuer.",
+  "keywords": "Zwischenablage,Verlauf,kopieren,einsetzen,einfügen,anheften,Text,Links,Menüleiste,Clipboard",
+  "whatsNew": "• Bis zu 20 Einträge oben anheften\n• Mit ⌘1 bis ⌘9 kopieren\n• Den ganzen Text lesen, bevor du ihn verwendest\n• Eigenen Kurzbefehl festlegen\n• Apps ausschließen\n• Behoben: Direkt nach dem Kopieren konnte der neueste Eintrag fehlen\n• Behoben: Beim Kopieren von Dateien im Finder wurden die Namen als Text gespeichert",
+  "captions": [
+    {
+      "title": "Vorhin kopiert? Ist noch da.",
+      "text": "Die letzten 20 Texte und Links, nur einen Kurzbefehl entfernt."
+    },
+    {
+      "title": "Ein Wort genügt zum Finden.",
+      "text": "Treffer sind markiert, auch mitten in langen Texten."
+    },
+    {
+      "title": "Erst lesen, dann einsetzen.",
+      "text": "⌘Y zeigt dir den ganzen Text."
+    }
+  ],
+  "sampleClips": [
+    "Themen für Donnerstag\n\n1. Budget durchgehen\n2. Fotos für die neue Seite aussuchen\n3. Klären, wer Kaffee mitbringt",
+    "https://www.example.com/tickets/1042",
+    "#0F9D8A",
+    "Der Zug fährt um 9:12 Uhr von Gleis 4.",
+    "git log --oneline -10",
+    "Zwei Karten für Donnerstag, bitte."
+  ],
+  "samplePins": [
+    "Gartenstraße 12\nMusterstadt",
+    "Viele Grüße\nAlex"
+  ],
+  "sampleQuery": "donnerstag"
+}
