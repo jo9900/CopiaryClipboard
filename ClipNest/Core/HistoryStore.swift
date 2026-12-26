@@ -97,8 +97,8 @@ final class HistoryStore: ObservableObject {
             let valid = (saved.filter(\.isPinned) + saved.filter { !$0.isPinned }).filter {
                 Self.accepts($0.text) && seenText.insert($0.text).inserted && seenIDs.insert($0.id).inserted
             }
-            entries = valid.filter(\.isPinned).prefix(Self.pinnedCapacity)
-                + valid.filter { !$0.isPinned }.prefix(Self.capacity)
+            entries = Array(valid.filter(\.isPinned).prefix(Self.pinnedCapacity)
+                + valid.filter { !$0.isPinned }.prefix(Self.capacity))
         } catch {
             canSave = false
             storageIssue = String(localized: "Saved history could not be read. New copies stay in memory. Clear All to start fresh.")
