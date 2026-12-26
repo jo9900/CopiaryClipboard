@@ -34,10 +34,10 @@ final class PreviewFixture {
             for (index, text) in samples.enumerated() {
                 store.add(text, at: Date().addingTimeInterval(Double(index - samples.count) * 60))
             }
+            store.entries.first { $0.text.hasPrefix("Best") }.map { _ = store.togglePin($0.id) }
             if ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"] == "many" {
                 for index in 1...25 { store.add(String(repeating: "Long clip \(index) with several words. ", count: index)) }
             }
-            store.entries.first { $0.text.hasPrefix("Best") }.map { _ = store.togglePin($0.id) }
         }
     }
 

@@ -57,14 +57,17 @@ struct SettingsView: View {
                             .help("Remove \(app.name)").accessibilityLabel("Remove \(app.name)")
                     }
                 }
-                Menu("Add App") {
-                    let apps = AppInfo.running(excluding: monitor.ignoredApps)
-                    if apps.isEmpty { Text("No other apps are open.") }
-                    ForEach(apps) { app in
-                        Button { monitor.ignore(app.id) } label: { Text(verbatim: app.name) }
+                HStack {
+                    Spacer()
+                    Menu("Add App") {
+                        let apps = AppInfo.running(excluding: monitor.ignoredApps)
+                        if apps.isEmpty { Text("No other apps are open.") }
+                        ForEach(apps) { app in
+                            Button { monitor.ignore(app.id) } label: { Text(verbatim: app.name) }
+                        }
                     }
+                    .menuStyle(.button).fixedSize()
                 }
-                .menuStyle(.button).fixedSize()
             } header: { Text("Ignored apps") } footer: {
                 Text("Copies made while one of these apps is in front are not saved.")
                     .font(.system(size: 12)).foregroundStyle(.secondary)
@@ -91,7 +94,7 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .environment(\.layoutDirection, Locale.Language(identifier: Bundle.main.preferredLocalizations.first ?? "en")
             .characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
-        .frame(width: 460, height: 640)
+        .frame(width: 460, height: 700)
         .onAppear { login.refresh() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             login.refresh()

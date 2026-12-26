@@ -121,8 +121,6 @@ struct HistoryPanelView: View {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
             TextField("Search your clipboard", text: $selection.query)
                 .textFieldStyle(.plain).focused($searchFocused)
-                // The AppKit field does not mirror its alignment with the layout direction.
-                .multilineTextAlignment(layoutDirection == .rightToLeft ? .trailing : .leading)
                 .accessibilityLabel("Search clipboard history")
                 .onSubmit { if let entry = selection.selected(in: store.entries) { actions.copy(entry, nil) } }
             Text("\(store.recent.count)/20").font(.system(size: 11).monospacedDigit()).foregroundStyle(.secondary)
@@ -150,7 +148,8 @@ struct HistoryPanelView: View {
                 .padding(.horizontal, 12).padding(.bottom, 10)
             }
             .onAppear { if let id = selected?.id { proxy.scrollTo(id) } }
-            .onReceive(selection.$selectedID) { id in
+            // Runs after the update; the publisher fires before it, which left new rows with the old selection.
+            .onChange(of: selection.selectedID) { id in
                 if let id { proxy.scrollTo(id) }
             }
         }
@@ -202,7 +201,12 @@ struct HistoryPanelView: View {
             Menu {
                 Button("Clear Unpinned") { clear(true) }.disabled(store.recent.isEmpty)
                 Button("Clear Everything", role: .destructive) { clear(false) }
-            } label: { label }
+            } label: {
+                HStack(spacing: 4) {
+                    label
+                    Image(systemName: "chevron.up.chevron.down").font(.system(size: 8)).accessibilityHidden(true)
+                }
+            }
                 .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
                 .accessibilityLabel("Clear all clipboard history")
         }

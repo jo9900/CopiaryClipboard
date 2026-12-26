@@ -115,7 +115,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func openSettings() {
         guard panel != nil else { return }
         if settingsWindow == nil {
-            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 640),
+            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 700),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
             window.title = String(localized: "Copiary Clipboard Settings")
             window.isReleasedWhenClosed = false
