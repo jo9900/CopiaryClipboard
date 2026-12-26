@@ -5,7 +5,7 @@ import SwiftUI
 final class HistoryPanelController: NSObject, NSWindowDelegate {
     private let store: HistoryStore
     private let monitor: ClipboardMonitor
-    private let selection = HistorySelection()
+    let selection = HistorySelection()
     private let panel: NSPanel
     private var keyboardMonitor: Any?
     private var previousApp: NSRunningApplication?
@@ -39,7 +39,8 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
     }
 
     /// Returns false when the key should keep its usual behavior.
-    private func perform(_ command: PanelCommand) -> Bool {
+    @discardableResult
+    func perform(_ command: PanelCommand) -> Bool {
         let results = selection.results(in: store.entries)
         let selected = selection.selected(among: results)
         switch command {

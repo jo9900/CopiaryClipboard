@@ -62,6 +62,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         switch ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"] {
         case "detail": if let entry = store.recent.first { panel.preview(entry) }
         case "settings": openSettings()
+        case "search": panel.selection.query = "copiary"
+        case "many":
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                guard let self else { return }
+                self.panel.selection.selectedID = self.store.entries.last?.id
+            }
         default: break
         }
         #endif
@@ -109,7 +115,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func openSettings() {
         guard panel != nil else { return }
         if settingsWindow == nil {
-            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 560),
+            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 640),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
             window.title = String(localized: "Copiary Clipboard Settings")
             window.isReleasedWhenClosed = false

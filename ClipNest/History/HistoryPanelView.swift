@@ -11,6 +11,11 @@ struct HistoryPanelView: View {
     let settings: () -> Void
     let dismiss: () -> Void
     @FocusState private var searchFocused: Bool
+    @FocusState private var startFocused: Bool
+
+    private let layoutDirection: LayoutDirection = Locale.Language(
+        identifier: Bundle.main.preferredLocalizations.first ?? "en"
+    ).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
 
     var body: some View {
         // Searching large clips is the costly part, so filter once per update.
@@ -43,6 +48,7 @@ struct HistoryPanelView: View {
                            detail: "Keep your last 20 text clips and links on this Mac.\nChoose one whenever you need it again.") {
                     Button("Start Saving History") { monitor.enable(); searchFocused = true }
                         .buttonStyle(.borderedProminent).controlSize(.large)
+                        .keyboardShortcut(.defaultAction).focused($startFocused)
                 }
             } else if store.entries.isEmpty {
                 emptyState(symbol: monitor.isPaused ? "pause.circle" : "doc.on.clipboard",
@@ -64,10 +70,9 @@ struct HistoryPanelView: View {
             footer(selected).padding(.horizontal, 20).padding(.vertical, 12)
         }
         .background(Color(nsColor: .windowBackgroundColor))
-        .environment(\.layoutDirection, Locale.Language(identifier: Bundle.main.preferredLocalizations.first ?? "en")
-            .characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, layoutDirection)
         .ignoresSafeArea(edges: .top)
-        .onAppear { DispatchQueue.main.async { searchFocused = true } }
+        .onAppear { DispatchQueue.main.async { if monitor.hasStarted { searchFocused = true } else { startFocused = true } } }
         .onExitCommand(perform: dismiss)
     }
 
@@ -116,6 +121,8 @@ struct HistoryPanelView: View {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
             TextField("Search your clipboard", text: $selection.query)
                 .textFieldStyle(.plain).focused($searchFocused)
+                // The AppKit field does not mirror its alignment with the layout direction.
+                .multilineTextAlignment(layoutDirection == .rightToLeft ? .trailing : .leading)
                 .accessibilityLabel("Search clipboard history")
                 .onSubmit { if let entry = selection.selected(in: store.entries) { actions.copy(entry, nil) } }
             Text("\(store.recent.count)/20").font(.system(size: 11).monospacedDigit()).foregroundStyle(.secondary)
@@ -196,7 +203,7 @@ struct HistoryPanelView: View {
                 Button("Clear Unpinned") { clear(true) }.disabled(store.recent.isEmpty)
                 Button("Clear Everything", role: .destructive) { clear(false) }
             } label: { label }
-                .menuStyle(.borderlessButton).fixedSize()
+                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
                 .accessibilityLabel("Clear all clipboard history")
         }
     }

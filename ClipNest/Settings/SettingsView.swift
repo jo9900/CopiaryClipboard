@@ -64,23 +64,24 @@ struct SettingsView: View {
                         Button { monitor.ignore(app.id) } label: { Text(verbatim: app.name) }
                     }
                 }
-                .fixedSize()
+                .menuStyle(.button).fixedSize()
             } header: { Text("Ignored apps") } footer: {
                 Text("Copies made while one of these apps is in front are not saved.")
                     .font(.system(size: 12)).foregroundStyle(.secondary)
             }
             Section {
-                Text("Up to 20 text clips and links are saved on this Mac, including across restarts. Older clips are removed automatically.")
-                Text("Pinned clips stay until you unpin or delete them.")
-                Text("Clips marked as concealed or temporary by the source app are ignored. Other sensitive text can still be saved; pause recording when needed.")
-                Text("Choose a clip to copy it, then press ⌘V in your app to paste.")
-                if let issue = monitor.accessIssue {
-                    Text(issue)
-                    Button("Retry Clipboard Access") { monitor.poll(userInitiated: true) }
+                Group {
+                    Text("Up to 20 text clips and links are saved on this Mac, including across restarts. Older clips are removed automatically.")
+                    Text("Pinned clips stay until you unpin or delete them.")
+                    Text("Clips marked as concealed or temporary by the source app are ignored. Other sensitive text can still be saved; pause recording when needed.")
+                    Text("Choose a clip to copy it, then press ⌘V in your app to paste.")
+                    if let issue = monitor.accessIssue {
+                        Text(issue)
+                        Button("Retry Clipboard Access") { monitor.poll(userInitiated: true) }
+                    }
                 }
+                .font(.system(size: 12)).foregroundStyle(.secondary)
             } header: { Text("Your clipboard stays yours") }
-            .font(.system(size: 12))
-            .foregroundStyle(.secondary)
             HStack {
                 Text("Version \(version) · Free & open source").font(.caption).foregroundStyle(.secondary)
                 Spacer()
@@ -90,7 +91,7 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .environment(\.layoutDirection, Locale.Language(identifier: Bundle.main.preferredLocalizations.first ?? "en")
             .characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
-        .frame(width: 460, height: 560)
+        .frame(width: 460, height: 640)
         .onAppear { login.refresh() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             login.refresh()

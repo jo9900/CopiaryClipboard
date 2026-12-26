@@ -22,6 +22,7 @@ final class PreviewFixture {
         if ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"] != "empty" {
             monitor.enable()
             let samples = [
+                String(repeating: "An early sentence. ", count: 20) + "Copiary shows the part that matches.",
                 "Best regards,\nThe Copiary Team",
                 "#0F9D8A",
                 "Design is how it works.",
@@ -33,7 +34,10 @@ final class PreviewFixture {
             for (index, text) in samples.enumerated() {
                 store.add(text, at: Date().addingTimeInterval(Double(index - samples.count) * 60))
             }
-            store.recent.last.map { _ = store.togglePin($0.id) }
+            if ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"] == "many" {
+                for index in 1...25 { store.add(String(repeating: "Long clip \(index) with several words. ", count: index)) }
+            }
+            store.entries.first { $0.text.hasPrefix("Best") }.map { _ = store.togglePin($0.id) }
         }
     }
 

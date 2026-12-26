@@ -34,6 +34,7 @@
 		0C8F96AB1CA32A831A4D1265 /* EntryPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35E077ABD8DB1F124113328 /* EntryPreview.swift */; };
 		7967688B1C44C082B1C9AD62 /* HistoryEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98E4AC0E64C0E8294BA2AD07 /* HistoryEntryTests.swift */; };
 		D8E399E928A1A8A16877E954 /* PanelCommandTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD91F6997CE738F3ED25AA1A /* PanelCommandTests.swift */; };
+		CF13754FA066D09F82B30712 /* HistoryPanelControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A2D1E031F9FD09DBFFF374B /* HistoryPanelControllerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -95,6 +96,7 @@
 		B35E077ABD8DB1F124113328 /* EntryPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryPreview.swift; sourceTree = "<group>"; };
 		98E4AC0E64C0E8294BA2AD07 /* HistoryEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntryTests.swift; sourceTree = "<group>"; };
 		FD91F6997CE738F3ED25AA1A /* PanelCommandTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelCommandTests.swift; sourceTree = "<group>"; };
+		9A2D1E031F9FD09DBFFF374B /* HistoryPanelControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryPanelControllerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -179,6 +181,7 @@
 				52430B0DC3ED3D0254E8917A /* HistorySelectionTests.swift */,
 				AF3861C9B4A0F27B876C6E55 /* HistoryStoreTests.swift */,
 				98E4AC0E64C0E8294BA2AD07 /* HistoryEntryTests.swift */,
+				9A2D1E031F9FD09DBFFF374B /* HistoryPanelControllerTests.swift */,
 				1DCB881B6ADEE47F8E00C3FB /* LocalizationTests.swift */,
 				FD91F6997CE738F3ED25AA1A /* PanelCommandTests.swift */,
 			);
@@ -322,6 +325,7 @@
 				8514ED7C40C66948F867EC45 /* HistorySelectionTests.swift in Sources */,
 				FD28205C78CADB1F88A4D98D /* HistoryStoreTests.swift in Sources */,
 				7967688B1C44C082B1C9AD62 /* HistoryEntryTests.swift in Sources */,
+				CF13754FA066D09F82B30712 /* HistoryPanelControllerTests.swift in Sources */,
 				04BCCB6B0D2B063EAE203522 /* LocalizationTests.swift in Sources */,
 				D8E399E928A1A8A16877E954 /* PanelCommandTests.swift in Sources */,
 			);
