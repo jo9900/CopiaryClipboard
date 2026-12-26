@@ -25,7 +25,7 @@ final class PreviewFixture {
                 "Best regards,\nThe Copiary Team",
                 "#0F9D8A",
                 "Design is how it works.",
-                "你好，世界。Hello, world.",
+                "Caf\u{e9} cr\u{e8}me, d\u{e9}j\u{e0} vu.",
                 "let idea = \"Keep it simple.\"",
                 "https://developer.apple.com/swift/",
                 "A place for the things you want to come back to."
