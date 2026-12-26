@@ -5,12 +5,12 @@ import SwiftUI
 final class HistoryPanelController: NSObject, NSWindowDelegate {
     private let store: HistoryStore
     private let monitor: ClipboardMonitor
-    private let selection = HistorySelection()
+    let selection = HistorySelection()
     private let panel: NSPanel
     private var keyboardMonitor: Any?
     private var previousApp: NSRunningApplication?
     var showSettings: (() -> Void)?
-    var shortcutAvailable = true
+    var shortcutAvailable: () -> Bool = { true }
 
     init(store: HistoryStore, monitor: ClipboardMonitor) {
         self.store = store
@@ -29,20 +29,41 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
         panel.isReleasedWhenClosed = false
         panel.delegate = self
         keyboardMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            guard let self, event.window === self.panel,
-                  event.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty else { return event }
+            guard let self, event.window === self.panel else { return event }
             if let editor = self.panel.firstResponder as? NSTextView, editor.hasMarkedText() { return event }
-            switch event.keyCode {
-            case 53: self.dismiss()
-            case 125: self.selection.move(1, in: self.store.entries)
-            case 126: self.selection.move(-1, in: self.store.entries)
-            case 36, 76:
-                guard let entry = self.selection.selected(in: self.store.entries) else { return event }
-                self.copy(entry)
-            default: return event
-            }
-            return nil
+            guard let command = PanelCommand(keyCode: event.keyCode,
+                                             characters: event.characters(byApplyingModifiers: .command),
+                                             flags: event.modifierFlags) else { return event }
+            return self.perform(command) ? nil : event
         }
+    }
+
+    /// Returns false when the key should keep its usual behavior.
+    @discardableResult
+    func perform(_ command: PanelCommand) -> Bool {
+        let results = selection.results(in: store.entries)
+        let selected = selection.selected(among: results)
+        switch command {
+        case .escape:
+            if selection.isPreviewing { selection.isPreviewing = false } else { dismiss() }
+        case .move(let offset): selection.move(offset, in: store.entries)
+        case .copySelected:
+            guard let selected else { return false }
+            copy(selected)
+        case .copyNumber(let number):
+            guard results.indices.contains(number - 1) else { return true }
+            copy(results[number - 1])
+        case .togglePin: if let selected { togglePin(selected) }
+        case .togglePreview: if selected != nil { selection.isPreviewing.toggle() }
+        case .openLink: if let selected { openLink(selected) }
+        case .delete:
+            // In a search, Command-Delete keeps its text editing meaning.
+            guard selection.query.isEmpty else { return false }
+            if let selected { remove(selected) }
+        case .settings: openSettings()
+        case .close: dismiss()
+        }
+        return true
     }
 
     func toggle() {
@@ -52,10 +73,17 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
     func show() {
         let frontmost = NSWorkspace.shared.frontmostApplication
         if frontmost?.processIdentifier != ProcessInfo.processInfo.processIdentifier { previousApp = frontmost }
-        selection.query = ""
+        // Include a copy made since the last timed check, before this app becomes frontmost.
+        monitor.poll()
+        selection.reset()
         panel.contentView = NSHostingView(rootView: HistoryPanelView(
-            store: store, monitor: monitor, selection: selection, shortcutAvailable: shortcutAvailable,
-            copy: { [weak self] in self?.copy($0) }, clear: { [weak self] in self?.monitor.clearHistory() },
+            store: store, monitor: monitor, selection: selection, shortcutAvailable: shortcutAvailable(),
+            actions: EntryActions(
+                copy: { [weak self] in self?.copy($0, as: $1) }, togglePin: { [weak self] in self?.togglePin($0) },
+                preview: { [weak self] in self?.preview($0) }, openLink: { [weak self] in self?.openLink($0) },
+                remove: { [weak self] in self?.remove($0) }
+            ),
+            clear: { [weak self] in self?.monitor.clearHistory(keepingPinned: $0) },
             settings: { [weak self] in self?.openSettings() }, dismiss: { [weak self] in self?.dismiss() }
         ))
         let screen = NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main
@@ -85,8 +113,29 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
         dismiss(restoreFocus: false)
     }
 
-    private func copy(_ entry: HistoryEntry) {
-        if monitor.copy(entry) { dismiss() }
+    func preview(_ entry: HistoryEntry) {
+        selection.selectedID = entry.id
+        selection.isPreviewing = true
+    }
+
+    private func copy(_ entry: HistoryEntry, as transform: TextTransform? = nil) {
+        if monitor.copy(entry, as: transform) { dismiss() }
+    }
+
+    private func togglePin(_ entry: HistoryEntry) {
+        guard store.togglePin(entry.id) else { return NSSound.beep() }
+        selection.selectedID = entry.id
+    }
+
+    private func openLink(_ entry: HistoryEntry) {
+        guard let link = entry.link else { return NSSound.beep() }
+        dismiss(restoreFocus: false)
+        NSWorkspace.shared.open(link)
+    }
+
+    private func remove(_ entry: HistoryEntry) {
+        selection.prepareToRemove(entry.id, in: store.entries)
+        store.remove(entry.id)
     }
 
     private func openSettings() {

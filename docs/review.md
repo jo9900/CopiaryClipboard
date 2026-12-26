@@ -1,3 +1,16 @@
+# Version 1.1 verification: December 26, 2026
+
+- 21 tests pass with Xcode 27.3 on macOS 27.3, without new Swift warnings.
+- Reviewed in the isolated preview: main, light, detail, search, full list, empty, and settings;
+  German and Arabic panels; settings in Russian, French, German, Arabic, and more.
+- Fixed during review: the highlight was lost on rows created by scrolling, the Arabic search
+  field was left-aligned, the first-run focus was on the settings button, and settings were cut off.
+- Arrow keys were exercised in the running preview; other commands are covered by tests.
+- Not yet checked by hand: hover buttons, context and clear menus, recording a new shortcut,
+  ignored apps with a real app, macOS 13, and Intel hardware.
+- A shortcut used by another app is not always reported by macOS, so registration can succeed
+  while both apps respond. Screenshots in this folder still show version 1.0.
+
 # Review and verification — September 15, 2026
 
 ## Result

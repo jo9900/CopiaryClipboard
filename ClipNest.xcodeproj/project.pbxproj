@@ -27,6 +27,14 @@
 		FA0F06BACCF2D53006D48BB8 /* ClipNestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2542FBA3D755AEF8F2A11535 /* ClipNestApp.swift */; };
 		FD28205C78CADB1F88A4D98D /* HistoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3861C9B4A0F27B876C6E55 /* HistoryStoreTests.swift */; };
 		FD7860F7282869BACCCD1CD4 /* HistoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FC16DB8BC5D44F497304919 /* HistoryRow.swift */; };
+		A737C15B9C159274B93D270B /* TextTransform.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48F5E29D0C1482D0F674691 /* TextTransform.swift */; };
+		B9DDADE695DEF5960C1F9EAC /* Shortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9D68DCF30D0E40E80443CED /* Shortcut.swift */; };
+		1E5B009A56784E124422725F /* ShortcutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F378A5B4550B617920E8563C /* ShortcutManager.swift */; };
+		32167AB2864D4BC553149791 /* PanelCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CD002A13BB75BE08D9D683 /* PanelCommand.swift */; };
+		0C8F96AB1CA32A831A4D1265 /* EntryPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35E077ABD8DB1F124113328 /* EntryPreview.swift */; };
+		7967688B1C44C082B1C9AD62 /* HistoryEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98E4AC0E64C0E8294BA2AD07 /* HistoryEntryTests.swift */; };
+		D8E399E928A1A8A16877E954 /* PanelCommandTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD91F6997CE738F3ED25AA1A /* PanelCommandTests.swift */; };
+		CF13754FA066D09F82B30712 /* HistoryPanelControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A2D1E031F9FD09DBFFF374B /* HistoryPanelControllerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,6 +89,14 @@
 		F97CEDAC367B621B55261FB4 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FC1155D5E98023F788943EB0 /* PreviewFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewFixture.swift; sourceTree = "<group>"; };
 		FFC09A8FED440AFA9F298818 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B48F5E29D0C1482D0F674691 /* TextTransform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextTransform.swift; sourceTree = "<group>"; };
+		B9D68DCF30D0E40E80443CED /* Shortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shortcut.swift; sourceTree = "<group>"; };
+		F378A5B4550B617920E8563C /* ShortcutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutManager.swift; sourceTree = "<group>"; };
+		00CD002A13BB75BE08D9D683 /* PanelCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelCommand.swift; sourceTree = "<group>"; };
+		B35E077ABD8DB1F124113328 /* EntryPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryPreview.swift; sourceTree = "<group>"; };
+		98E4AC0E64C0E8294BA2AD07 /* HistoryEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntryTests.swift; sourceTree = "<group>"; };
+		FD91F6997CE738F3ED25AA1A /* PanelCommandTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelCommandTests.swift; sourceTree = "<group>"; };
+		9A2D1E031F9FD09DBFFF374B /* HistoryPanelControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryPanelControllerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -102,6 +118,7 @@
 			children = (
 				31A3441E85457C761E8110C5 /* HistoryEntry.swift */,
 				E163922F6D68C274404B96CC /* HistoryStore.swift */,
+				B48F5E29D0C1482D0F674691 /* TextTransform.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -137,8 +154,10 @@
 			children = (
 				D0578DC66AB8AFD475620726 /* HistoryPanelController.swift */,
 				6032D9E39C931B2D6F3C182F /* HistoryPanelView.swift */,
+				B35E077ABD8DB1F124113328 /* EntryPreview.swift */,
 				6FC16DB8BC5D44F497304919 /* HistoryRow.swift */,
 				CB60D61BF27795A5F26CC9D1 /* HistorySelection.swift */,
+				00CD002A13BB75BE08D9D683 /* PanelCommand.swift */,
 			);
 			path = History;
 			sourceTree = "<group>";
@@ -161,7 +180,10 @@
 				9E579AA97BADBDE37FAA08FF /* ClipboardMonitorTests.swift */,
 				52430B0DC3ED3D0254E8917A /* HistorySelectionTests.swift */,
 				AF3861C9B4A0F27B876C6E55 /* HistoryStoreTests.swift */,
+				98E4AC0E64C0E8294BA2AD07 /* HistoryEntryTests.swift */,
+				9A2D1E031F9FD09DBFFF374B /* HistoryPanelControllerTests.swift */,
 				1DCB881B6ADEE47F8E00C3FB /* LocalizationTests.swift */,
+				FD91F6997CE738F3ED25AA1A /* PanelCommandTests.swift */,
 			);
 			path = ClipNestTests;
 			sourceTree = "<group>";
@@ -182,6 +204,8 @@
 				4D4EAD968A8E1BAFFBB62102 /* ClipboardMonitor.swift */,
 				F31A09958B551BFCF9BDE9CF /* GlobalHotKey.swift */,
 				DF144924CA0F518EBF44348B /* LoginItemManager.swift */,
+				B9D68DCF30D0E40E80443CED /* Shortcut.swift */,
+				F378A5B4550B617920E8563C /* ShortcutManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -300,7 +324,10 @@
 				5B811B05BC912D70EA94146B /* ClipboardMonitorTests.swift in Sources */,
 				8514ED7C40C66948F867EC45 /* HistorySelectionTests.swift in Sources */,
 				FD28205C78CADB1F88A4D98D /* HistoryStoreTests.swift in Sources */,
+				7967688B1C44C082B1C9AD62 /* HistoryEntryTests.swift in Sources */,
+				CF13754FA066D09F82B30712 /* HistoryPanelControllerTests.swift in Sources */,
 				04BCCB6B0D2B063EAE203522 /* LocalizationTests.swift in Sources */,
+				D8E399E928A1A8A16877E954 /* PanelCommandTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -315,10 +342,15 @@
 				B1F00955F2D9EBC48B58D7B4 /* HistoryEntry.swift in Sources */,
 				5C06718DF52E2E5665258DAD /* HistoryPanelController.swift in Sources */,
 				CD35C262466BB519D6875805 /* HistoryPanelView.swift in Sources */,
+				0C8F96AB1CA32A831A4D1265 /* EntryPreview.swift in Sources */,
 				FD7860F7282869BACCCD1CD4 /* HistoryRow.swift in Sources */,
 				31B73B3F52B5A6DA724E43A8 /* HistorySelection.swift in Sources */,
+				32167AB2864D4BC553149791 /* PanelCommand.swift in Sources */,
 				B00F0FFB1DA8D6C36BB32F8A /* HistoryStore.swift in Sources */,
+				A737C15B9C159274B93D270B /* TextTransform.swift in Sources */,
 				E9A57359DBA6E7ECCA87114E /* LoginItemManager.swift in Sources */,
+				B9DDADE695DEF5960C1F9EAC /* Shortcut.swift in Sources */,
+				1E5B009A56784E124422725F /* ShortcutManager.swift in Sources */,
 				280C307428B9447618F73BD4 /* PreviewFixture.swift in Sources */,
 				28434332FF9659421276AF7E /* SettingsView.swift in Sources */,
 			);
@@ -398,7 +430,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -412,7 +444,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -459,7 +491,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -479,7 +511,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

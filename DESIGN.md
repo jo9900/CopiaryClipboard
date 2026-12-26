@@ -5,10 +5,14 @@ icon define the direction; system interaction conventions take priority over dec
 
 - System light/dark appearance, SF system typography, a restrained teal accent.
 - 560 × 520 point panel, centered on the display containing the pointer, no dragging.
-- Search above a compact chronological list. Selected row is tinted and outlined.
-- Rows show content and type; no changing time label. Clear All acts immediately.
+- Search first, above a compact list: pinned clips, then recent ones. The branded header
+  appears only before history starts. Selected row is tinted and outlined.
+- Rows show content and a type icon; no changing time label. Pin and delete appear on hover.
+- Clear All acts immediately, unless there are pinned clips to keep or clear.
+- The initial selection is the newest copy, not the first pinned clip.
+- Main commands stay visible in the footer with their keys, and can be clicked.
 - Native localization, wrapping text, and right-to-left layout for Arabic.
-- One click or Return copies; arrows navigate; Escape dismisses; original app regains focus.
+- One click, Return, or ⌘1–9 copies; arrows navigate; Escape dismisses; original app regains focus.
 - Native controls, visible keyboard focus, VoiceOver labels, no custom motion or dependency.
 - Empty, paused, permission-denied, storage-error, and no-results states explain the next action.
 
