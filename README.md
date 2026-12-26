@@ -3,14 +3,14 @@
 <p align="center">A small home for your last 20 copies.</p>
 <p align="center">Native macOS · Swift · Free & open source · MIT</p>
 
-[中文说明](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
 
 Copiary Clipboard keeps the text and links you copy in a small, centered panel. Choose a
 clip, return to your app, and paste. No account, cloud service, or subscription.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-store-dark.png">
-  <img src="docs/screenshots/app-store-light.png" alt="Copiary Clipboard history panel with five example clips" width="800">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/store/en-US/3.png">
+  <img src="docs/screenshots/store/en-US/1.png" alt="History panel with two pinned and six recent example clips" width="800">
 </picture>
 
 ## Use

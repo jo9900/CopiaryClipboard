@@ -9,7 +9,7 @@
 - Not yet checked by hand: hover buttons, context and clear menus, recording a new shortcut,
   ignored apps with a real app, macOS 13, and Intel hardware.
 - A shortcut used by another app is not always reported by macOS, so registration can succeed
-  while both apps respond. Screenshots in this folder still show version 1.0.
+  while both apps respond.
 
 # Review and verification — September 15, 2026
 
