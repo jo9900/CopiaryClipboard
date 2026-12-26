@@ -119,6 +119,9 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
     }
 
     #if DEBUG
+    /// Keeps the pointer from showing hover buttons in a rendered image.
+    func ignoreMouse() { panel.ignoresMouseEvents = true }
+
     /// Draws the panel's own view into a PNG. Nothing on the screen is captured.
     func writeImage(to file: FileHandle, scale: Int = 3) {
         guard let view = panel.contentView,
@@ -127,6 +130,12 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
                 pixelsHigh: Int(view.bounds.height) * scale, bitsPerSample: 8, samplesPerPixel: 4,
                 hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return }
         image.size = view.bounds.size
+        // Leaves out the text caret and the selection in the search field.
+        if let editor = panel.firstResponder as? NSTextView {
+            editor.insertionPointColor = .clear
+            editor.setSelectedRange(NSRange(location: (editor.string as NSString).length, length: 0))
+        }
+        view.layoutSubtreeIfNeeded()
         view.cacheDisplay(in: view.bounds, to: image)
         if let data = image.representation(using: .png, properties: [:]) { file.write(data) }
     }

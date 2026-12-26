@@ -71,6 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         default: break
         }
         if ProcessInfo.processInfo.environment["CLIPNEST_CAPTURE"] != nil {
+            panel.ignoreMouse()
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
                 self?.panel.writeImage(to: .standardOutput)
                 NSApp.terminate(nil)
