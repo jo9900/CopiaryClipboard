@@ -6,6 +6,7 @@ import AppKit
 final class PreviewFixture {
     let store: HistoryStore
     let monitor: ClipboardMonitor
+    let defaults: UserDefaults
     private let pasteboard = NSPasteboard.withUniqueName()
     private let suite = "com.jo9900.ClipNest.Preview"
     private let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -15,12 +16,14 @@ final class PreviewFixture {
             NSApp.appearance = NSAppearance(named: .aqua)
         }
         store = HistoryStore(fileURL: directory.appendingPathComponent("history.json"))
-        let defaults = UserDefaults(suiteName: suite)!
+        defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         monitor = ClipboardMonitor(store: store, pasteboard: pasteboard, defaults: defaults)
         if ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"] != "empty" {
             monitor.enable()
             let samples = [
+                "Best regards,\nThe Copiary Team",
+                "#0F9D8A",
                 "Design is how it works.",
                 "你好，世界。Hello, world.",
                 "let idea = \"Keep it simple.\"",
@@ -30,6 +33,7 @@ final class PreviewFixture {
             for (index, text) in samples.enumerated() {
                 store.add(text, at: Date().addingTimeInterval(Double(index - samples.count) * 60))
             }
+            store.recent.last.map { _ = store.togglePin($0.id) }
         }
     }
 

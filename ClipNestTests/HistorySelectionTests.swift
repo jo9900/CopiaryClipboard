@@ -23,4 +23,24 @@ final class HistorySelectionTests: XCTestCase {
         XCTAssertNil(selection.selected(in: entries))
         XCTAssertNil(selection.selected(in: []))
     }
+
+    func testStartsAtNewestCopyBelowPinsAndKeepsPlaceAfterRemoval() {
+        let entries = [HistoryEntry(text: "pin a", isPinned: true), HistoryEntry(text: "a"), HistoryEntry(text: "b")]
+        let selection = HistorySelection()
+        XCTAssertEqual(selection.selected(in: entries)?.text, "a")
+        selection.move(-1, in: entries)
+        XCTAssertEqual(selection.selected(in: entries)?.text, "pin a")
+        selection.query = "a"
+        XCTAssertEqual(selection.selected(in: entries)?.text, "pin a")
+        selection.query = ""
+        selection.prepareToRemove(entries[1].id, in: entries)
+        XCTAssertEqual(selection.selectedID, entries[2].id)
+        selection.prepareToRemove(entries[2].id, in: entries)
+        XCTAssertEqual(selection.selectedID, entries[1].id)
+        selection.prepareToRemove(entries[0].id, in: entries)
+        XCTAssertEqual(selection.selectedID, entries[1].id)
+        selection.selectedID = nil
+        selection.prepareToRemove(entries[1].id, in: [entries[1]])
+        XCTAssertNil(selection.selectedID)
+    }
 }

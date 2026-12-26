@@ -5,19 +5,29 @@ struct HistoryPanelView: View {
     @ObservedObject var monitor: ClipboardMonitor
     @ObservedObject var selection: HistorySelection
     let shortcutAvailable: Bool
-    let copy: (HistoryEntry) -> Void
-    let clear: () -> Void
+    let actions: EntryActions
+    /// Receives whether pinned entries are kept.
+    let clear: (Bool) -> Void
     let settings: () -> Void
     let dismiss: () -> Void
     @FocusState private var searchFocused: Bool
 
-    private var results: [HistoryEntry] { selection.results(in: store.entries) }
-
     var body: some View {
+        // Searching large clips is the costly part, so filter once per update.
+        let results = selection.results(in: store.entries)
+        let selected = selection.selected(among: results)
         VStack(spacing: 0) {
-            header.padding(.horizontal, 20).padding(.top, 20).padding(.bottom, 16)
             if monitor.hasStarted {
-                search.padding(.horizontal, 20).padding(.bottom, 12)
+                HStack(spacing: 8) {
+                    search
+                    windowButtons
+                }
+                .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 12)
+                if monitor.isPaused && !store.entries.isEmpty {
+                    pausedBanner.padding(.horizontal, 20).padding(.bottom, 8)
+                }
+            } else {
+                header.padding(.horizontal, 20).padding(.top, 20).padding(.bottom, 16)
             }
             if let issue = store.storageIssue ?? monitor.copyIssue ?? monitor.accessIssue {
                 Text(issue)
@@ -45,11 +55,13 @@ struct HistoryPanelView: View {
                            detail: "Try a different word or clear your search.") {
                     Button("Clear Search") { selection.query = ""; searchFocused = true }
                 }
+            } else if selection.isPreviewing, let selected {
+                EntryPreview(entry: selected, actions: actions) { selection.isPreviewing = false }
             } else {
-                historyList
+                historyList(results, selected: selected)
             }
             Divider()
-            footer.padding(.horizontal, 20).padding(.vertical, 12)
+            footer(selected).padding(.horizontal, 20).padding(.vertical, 12)
         }
         .background(Color(nsColor: .windowBackgroundColor))
         .environment(\.layoutDirection, Locale.Language(identifier: Bundle.main.preferredLocalizations.first ?? "en")
@@ -65,15 +77,38 @@ struct HistoryPanelView: View {
                 .resizable().frame(width: 36, height: 36).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: "Copiary Clipboard").font(.system(size: 18, weight: .semibold))
-                Text(monitor.isPaused ? LocalizedStringKey("Recording paused") : "A home for your last 20 copies")
+                Text("A home for your last 20 copies")
                     .font(.system(size: 11)).foregroundStyle(.secondary)
             }
             Spacer()
-            Button(action: settings) { Image(systemName: "gearshape").frame(width: 26, height: 26) }
-                .buttonStyle(.plain).help("Settings").accessibilityLabel("Settings")
-            Button(action: dismiss) { Image(systemName: "xmark").frame(width: 26, height: 26) }
-                .buttonStyle(.plain).help("Close (Esc)").accessibilityLabel("Close history")
+            windowButtons
         }
+    }
+
+    private var windowButtons: some View {
+        HStack(spacing: 2) {
+            Button(action: settings) {
+                Image(systemName: "gearshape").frame(width: 28, height: 28).contentShape(Rectangle())
+            }
+            .help("Settings").accessibilityLabel("Settings")
+            Button(action: dismiss) {
+                Image(systemName: "xmark").frame(width: 28, height: 28).contentShape(Rectangle())
+            }
+            .help("Close (Esc)").accessibilityLabel("Close history")
+        }
+        .buttonStyle(.plain).foregroundStyle(.secondary)
+    }
+
+    private var pausedBanner: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "pause.circle.fill").foregroundStyle(.orange).accessibilityHidden(true)
+            Text("Recording paused")
+            Spacer()
+            Button("Resume Recording") { monitor.togglePause() }.controlSize(.small)
+        }
+        .font(.system(size: 12))
+        .padding(.horizontal, 10).padding(.vertical, 7)
+        .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
     }
 
     private var search: some View {
@@ -82,40 +117,86 @@ struct HistoryPanelView: View {
             TextField("Search your clipboard", text: $selection.query)
                 .textFieldStyle(.plain).focused($searchFocused)
                 .accessibilityLabel("Search clipboard history")
-                .onSubmit { if let entry = selection.selected(in: store.entries) { copy(entry) } }
-            Text("\(store.entries.count)/20").font(.system(size: 11).monospacedDigit()).foregroundStyle(.secondary)
+                .onSubmit { if let entry = selection.selected(in: store.entries) { actions.copy(entry, nil) } }
+            Text("\(store.recent.count)/20").font(.system(size: 11).monospacedDigit()).foregroundStyle(.secondary)
         }
-        .padding(11)
+        .padding(.horizontal, 11).padding(.vertical, 9)
         .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
         .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(Color.primary.opacity(0.12)) }
     }
 
-    private var historyList: some View {
-        ScrollViewReader { proxy in
+    private func historyList(_ results: [HistoryEntry], selected: HistoryEntry?) -> some View {
+        let pinnedCount = results.prefix { $0.isPinned }.count
+        return ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: 5) {
-                    ForEach(results) { entry in
-                        HistoryRow(entry: entry, isSelected: selection.selected(in: store.entries)?.id == entry.id,
-                                   copy: { copy(entry) }, remove: { store.remove(entry.id) })
-                            .id(entry.id)
+                LazyVStack(alignment: .leading, spacing: 2) {
+                    ForEach(Array(results.enumerated()), id: \.element.id) { index, entry in
+                        VStack(alignment: .leading, spacing: 2) {
+                            if pinnedCount > 0, index == 0 { sectionTitle("Pinned") }
+                            if pinnedCount > 0, index == pinnedCount { sectionTitle("Recent").padding(.top, 8) }
+                            HistoryRow(entry: entry, number: index + 1, query: selection.searchText,
+                                       isSelected: selected?.id == entry.id, actions: actions)
+                        }
+                        .id(entry.id)
                     }
                 }
-                .padding(.horizontal, 20).padding(.bottom, 12)
+                .padding(.horizontal, 12).padding(.bottom, 10)
             }
+            .onAppear { if let id = selected?.id { proxy.scrollTo(id) } }
             .onReceive(selection.$selectedID) { id in
-                if let id { proxy.scrollTo(id, anchor: .center) }
+                if let id { proxy.scrollTo(id) }
             }
         }
     }
 
-    private var footer: some View {
-        HStack {
-            Text(shortcutAvailable ? LocalizedStringKey("↑↓ browse   ↩ copy   esc close") : "Open from the menu bar · shortcut unavailable")
-                .font(.system(size: 10)).foregroundStyle(.secondary)
+    private func sectionTitle(_ title: LocalizedStringKey) -> some View {
+        Text(title).font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
+            .padding(.horizontal, 10).padding(.vertical, 2)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func footer(_ selected: HistoryEntry?) -> some View {
+        HStack(spacing: 14) {
+            if !shortcutAvailable {
+                Text("Open from the menu bar · shortcut unavailable")
+                    .font(.system(size: 11)).foregroundStyle(.secondary)
+            } else if let selected {
+                command("↩", "Copy") { actions.copy(selected, nil) }
+                command("⌘P", selected.isPinned ? "Unpin" : "Pin") { actions.togglePin(selected) }
+                if !selection.isPreviewing { command("⌘Y", "Preview") { actions.preview(selected) } }
+            }
             Spacer(minLength: 4)
-            Button(action: clear) { Label("Clear All", systemImage: "trash").font(.system(size: 11)) }
+            clearControl
+        }
+        .lineLimit(1)
+        .frame(minHeight: 18)
+    }
+
+    private func command(_ keys: String, _ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 4) {
+                Text(verbatim: keys).foregroundStyle(.secondary).environment(\.layoutDirection, .leftToRight)
+                Text(title)
+            }
+            .font(.system(size: 11)).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Clears at once, as before, unless there are pinned entries to decide about.
+    @ViewBuilder private var clearControl: some View {
+        let label = Label("Clear All", systemImage: "trash").font(.system(size: 11))
+        if store.pinned.isEmpty {
+            Button { clear(false) } label: { label }
                 .buttonStyle(.plain)
                 .disabled(store.entries.isEmpty && store.storageIssue == nil)
+                .accessibilityLabel("Clear all clipboard history")
+        } else {
+            Menu {
+                Button("Clear Unpinned") { clear(true) }.disabled(store.recent.isEmpty)
+                Button("Clear Everything", role: .destructive) { clear(false) }
+            } label: { label }
+                .menuStyle(.borderlessButton).fixedSize()
                 .accessibilityLabel("Clear all clipboard history")
         }
     }
