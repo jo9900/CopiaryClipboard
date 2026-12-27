@@ -1,0 +1,34 @@
+{
+  "ui": "en",
+  "name": "Copiary Clipboard",
+  "subtitle": "Clipboard history with pins",
+  "promotionalText": "Pin the text you paste all the time, copy with Command-1 to Command-9, and choose apps to ignore. New in 1.1.",
+  "description": "Copiary Clipboard remembers the last 20 things you copied, so you can go back and grab one. It works with text and links.\n\nPress Option-Command-V, pick a clip, then paste it with Command-V. You can change the shortcut.\n\nWHAT IT DOES\n• Pin what you paste all the time, such as an address, a signature or a command. Up to 20.\n• Copy any of the first nine clips with Command-1 to Command-9.\n• Search your history, read a long clip in full, or open a link.\n• Copy a clip without extra spaces, on one line, or in upper or lower case.\n• Choose apps to ignore, or pause recording.\n\nPRIVACY\nYour history stays on your Mac. There is no account, no network access and no data collection. Clips that apps mark as private are skipped. Other sensitive text can still be saved, so add your password manager to the ignored apps.\n\nFree and open source. Requires macOS 13 or later.",
+  "keywords": "clipboard,history,copy,paste,pin,snippet,text,links,menu bar,shortcut,pasteboard",
+  "whatsNew": "• Pin up to 20 clips to keep them at the top\n• Copy a clip with Command-1 to Command-9\n• Read the full text of a clip before you use it\n• Choose your own shortcut\n• Choose apps to ignore\n• Fixed: your newest copy could be missing if you opened the panel right away\n• Fixed: copying files in Finder saved their names as text",
+  "sampleClips": [
+    "Agenda for Thursday\n\n1. Go over the budget\n2. Pick photos for the new page\n3. Decide who brings coffee",
+    "https://www.example.com/tickets/1042",
+    "#0F9D8A",
+    "The train leaves at 9:12 from platform 4.",
+    "git log --oneline -10",
+    "Two tickets for Thursday, please."
+  ],
+  "samplePins": [
+    "12 Garden Street\nExample Town",
+    "Best regards,\nAlex"
+  ],
+  "sampleQuery": "thursday",
+  "headlines": [
+    "Your last\n20 copies",
+    "Search and copy\nby number",
+    "Read it all\nbefore you paste"
+  ],
+  "searchClips": [
+    "Dinner on Thursday at 7?",
+    "Dentist: Thursday, 8:30",
+    "Library books are due Thursday",
+    "Call the plumber before Thursday"
+  ],
+  "previewClip": "Pancakes for four\n\n250 g flour\n500 ml milk\n3 eggs\n1 pinch of salt\n\nWhisk until smooth and let the batter rest for 20 minutes.\nFry in a little butter, one minute per side.\n\nServe with lemon and sugar."
+}

@@ -118,6 +118,35 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
         selection.isPreviewing = true
     }
 
+    #if DEBUG
+    /// Keeps the pointer and keys typed while the panel takes focus from changing a rendered image.
+    func ignoreInput() {
+        panel.ignoresMouseEvents = true
+        shutdown()
+        keyboardMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { _ in nil }
+    }
+
+    var isReadyForImage: Bool { panel.isKeyWindow && panel.firstResponder is NSTextView }
+
+    /// Draws the panel's own view into a PNG. Nothing on the screen is captured.
+    func writeImage(to file: FileHandle, scale: Int = 3) {
+        guard let view = panel.contentView,
+              let image = NSBitmapImageRep(
+                bitmapDataPlanes: nil, pixelsWide: Int(view.bounds.width) * scale,
+                pixelsHigh: Int(view.bounds.height) * scale, bitsPerSample: 8, samplesPerPixel: 4,
+                hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return }
+        image.size = view.bounds.size
+        // Leaves out the text caret and the selection in the search field.
+        if let editor = panel.firstResponder as? NSTextView {
+            editor.insertionPointColor = .clear
+            editor.setSelectedRange(NSRange(location: (editor.string as NSString).length, length: 0))
+        }
+        view.layoutSubtreeIfNeeded()
+        view.cacheDisplay(in: view.bounds, to: image)
+        if let data = image.representation(using: .png, properties: [:]) { file.write(data) }
+    }
+    #endif
+
     private func copy(_ entry: HistoryEntry, as transform: TextTransform? = nil) {
         if monitor.copy(entry, as: transform) { dismiss() }
     }

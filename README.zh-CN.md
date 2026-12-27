@@ -1,5 +1,9 @@
 # Copiary Clipboard
 
+[English](README.md) · 简体中文 · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
+
+<img src="docs/screenshots/store/zh-Hans/1.png" alt="Copiary Clipboard" width="800">
+
 一个轻量的 macOS 剪贴板历史工具，Swift 原生开发，MIT 开源。
 
 ## 使用

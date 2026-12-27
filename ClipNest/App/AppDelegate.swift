@@ -62,7 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         switch ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"] {
         case "detail": if let entry = store.recent.first { panel.preview(entry) }
         case "settings": openSettings()
-        case "search": panel.selection.query = "copiary"
+        case "search": panel.selection.query = preview?.query ?? ""
         case "many":
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 guard let self else { return }
@@ -70,8 +70,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         default: break
         }
+        if ProcessInfo.processInfo.environment["CLIPNEST_CAPTURE"] != nil {
+            panel.ignoreInput()
+            writeImageWhenReady()
+        }
         #endif
     }
+
+    #if DEBUG
+    /// Writes nothing if the panel never gets focus or loses it, so the caller can try again.
+    private func writeImageWhenReady(attempts: Int = 50) {
+        guard panel.isReadyForImage || attempts == 0 else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+                self?.writeImageWhenReady(attempts: attempts - 1)
+            }
+            return
+        }
+        // The first focused frame can still be laying out.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { [weak self] in
+            if self?.panel.isReadyForImage == true { self?.panel.writeImage(to: .standardOutput) }
+            NSApp.terminate(nil)
+        }
+    }
+    #endif
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         panel?.show()
