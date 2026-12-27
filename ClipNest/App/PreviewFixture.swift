@@ -16,6 +16,8 @@ final class PreviewFixture {
         let sampleClips: [String]
         let samplePins: [String]
         let sampleQuery: String
+        let searchClips: [String]
+        let previewClip: String
     }
 
     private let listing = ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW_LISTING"]
@@ -40,7 +42,10 @@ final class PreviewFixture {
                     store.add(text)
                     if let entry = store.recent.first { store.togglePin(entry.id) }
                 }
+                let mode = ProcessInfo.processInfo.environment["CLIPNEST_PREVIEW"]
+                if mode == "search" { listing.searchClips.reversed().forEach { store.add($0) } }
                 listing.sampleClips.reversed().forEach { store.add($0) }
+                if mode == "detail" { store.add(listing.previewClip) }
                 return
             }
             let samples = [

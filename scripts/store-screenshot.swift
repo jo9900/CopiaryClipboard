@@ -1,122 +1,99 @@
 import AppKit
 
-// Places a panel image rendered by the app beside a localized caption, on a 2880 x 1800 App Store canvas.
-// Usage: store-screenshot listing.json <caption index> panel.png output.png light|dark
+// Places a panel image rendered by the app beside its shortcut and a localized headline,
+// on a 2880 x 1800 App Store canvas.
+// Usage: store-screenshot listing.json <scene index> panel.png output.png
 struct Listing: Decodable {
-    struct Caption: Decodable { let title: String; let text: String }
     let ui: String
-    let captions: [Caption]
+    let headlines: [String]
+}
+
+struct Scene {
+    let keys: [String]
+    let background, ink, key, keyInk, keyEdge: Int
+}
+
+let scenes = [
+    Scene(keys: ["⌥", "⌘", "V"], background: 0x04695F, ink: 0xFFFFFF, key: 0xFBF7EC, keyInk: 0x10302C, keyEdge: 0xCFC6AE),
+    Scene(keys: ["⌘", "1"], background: 0xFFC42E, ink: 0x1A1503, key: 0x1A1503, keyInk: 0xFFFFFF, keyEdge: 0x000000),
+    Scene(keys: ["⌘", "Y"], background: 0x0C0D0D, ink: 0xF5F5F2, key: 0x2ED3BD, keyInk: 0x04201C, keyEdge: 0x158474)
+]
+
+func color(_ hex: Int) -> NSColor {
+    NSColor(srgbRed: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
 }
 
 let arguments = CommandLine.arguments
-guard arguments.count == 6, let index = Int(arguments[2]),
+guard arguments.count == 5, let index = Int(arguments[2]), scenes.indices.contains(index),
       let listing = try? JSONDecoder().decode(Listing.self, from: Data(contentsOf: URL(fileURLWithPath: arguments[1]))),
-      listing.captions.indices.contains(index), let panel = NSImage(contentsOfFile: arguments[3]) else {
-    fatalError("Usage: store-screenshot listing.json <caption index> panel.png output.png light|dark")
+      listing.headlines.indices.contains(index), let panel = NSImage(contentsOfFile: arguments[3]) else {
+    fatalError("Usage: store-screenshot listing.json <scene index> panel.png output.png")
 }
-let dark = arguments[5] == "dark"
-let content = listing.captions[index]
+let scene = scenes[index]
 let canvas = NSSize(width: 2880, height: 1800)
+let margin: CGFloat = 130
 let context = CGContext(data: nil, width: 2880, height: 1800, bitsPerComponent: 8, bytesPerRow: 0,
                         space: CGColorSpace(name: CGColorSpace.sRGB)!,
                         bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
 NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
-
-(dark ? NSColor(srgbRed: 0.05, green: 0.13, blue: 0.12, alpha: 1)
-      : NSColor(srgbRed: 0.89, green: 0.94, blue: 0.93, alpha: 1)).setFill()
+NSGraphicsContext.current?.imageInterpolation = .high
+color(scene.background).setFill()
 NSRect(origin: .zero, size: canvas).fill()
 
-let size = NSSize(width: 1624, height: 1624 * panel.size.height / panel.size.width)
-let frame = NSRect(x: canvas.width - size.width - 130, y: (canvas.height - size.height) / 2, width: size.width, height: size.height)
-let outline = NSBezierPath(roundedRect: frame, xRadius: 34, yRadius: 34)
+// Panel, with the same margin on three sides.
+let height = canvas.height - margin * 2
+let width = height * panel.size.width / panel.size.height
+let frame = NSRect(x: canvas.width - margin - width, y: margin, width: width, height: height)
+let outline = NSBezierPath(roundedRect: frame, xRadius: 38, yRadius: 38)
 NSGraphicsContext.saveGraphicsState()
 let shadow = NSShadow()
-shadow.shadowColor = NSColor.black.withAlphaComponent(dark ? 0.5 : 0.2)
-shadow.shadowBlurRadius = 70
-shadow.shadowOffset = NSSize(width: 0, height: -24)
+shadow.shadowColor = NSColor.black.withAlphaComponent(0.35)
+shadow.shadowBlurRadius = 90
+shadow.shadowOffset = NSSize(width: 0, height: -30)
 shadow.set()
-(dark ? NSColor.black : NSColor.white).setFill()
+NSColor.black.setFill()
 outline.fill()
 NSGraphicsContext.restoreGraphicsState()
 NSGraphicsContext.saveGraphicsState()
 outline.addClip()
-NSGraphicsContext.current?.imageInterpolation = .high
 panel.draw(in: frame)
 NSGraphicsContext.restoreGraphicsState()
 
-func text(_ string: String, size: CGFloat, weight: NSFont.Weight, color: NSColor, spacing: CGFloat) -> NSAttributedString {
-    let paragraph = NSMutableParagraphStyle()
-    paragraph.lineHeightMultiple = spacing
-    // The language picks the right Han glyph variants for Chinese and Japanese.
-    return NSAttributedString(string: string, attributes: [
-        .font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: color, .paragraphStyle: paragraph,
-        NSAttributedString.Key(kCTLanguageAttributeName as String): listing.ui
-    ])
-}
-let width: CGFloat = 860
-let ink = dark ? NSColor(srgbRed: 0.93, green: 0.97, blue: 0.96, alpha: 1) : NSColor(srgbRed: 0.06, green: 0.16, blue: 0.15, alpha: 1)
-
-/// Places where a line may end. Japanese only breaks before a new phrase, Chinese only between words.
-func breakPoints(_ string: String) -> [String.Index] {
-    let closing = CharacterSet(charactersIn: "，。、！？；：,.!?;:）)」")
-    func isClosing(_ character: Character) -> Bool { character.unicodeScalars.allSatisfy(closing.contains) }
-    guard ["zh-Hans", "zh-Hant", "ja"].contains(listing.ui) else {
-        return string.indices.filter { string[$0] == " " }.map { string.index(after: $0) }
-    }
-    let tokens = CFStringTokenizerCreate(nil, string as CFString, CFRange(location: 0, length: string.utf16.count),
-                                         kCFStringTokenizerUnitWordBoundary, Locale(identifier: listing.ui) as CFLocale)
-    var points: [String.Index] = []
-    while !CFStringTokenizerAdvanceToNextToken(tokens).isEmpty {
-        let start = String.Index(utf16Offset: CFStringTokenizerGetCurrentTokenRange(tokens).location, in: string)
-        guard start > string.startIndex, !isClosing(string[start]), string[start] != " " else { continue }
-        let previous = string[string.index(before: start)]
-        let startsPhrase = ("\u{3041}"..."\u{309F}").contains(previous) && !("\u{3041}"..."\u{309F}").contains(string[start])
-        if listing.ui != "ja" || isClosing(previous) || startsPhrase { points.append(start) }
-    }
-    return points
+// Keycaps, level with the top of the panel. Glyphs are centered by their drawn shape.
+let side: CGFloat = 236, depth: CGFloat = 18
+for (position, key) in scene.keys.enumerated() {
+    let cap = NSRect(x: margin + CGFloat(position) * (side + 26), y: canvas.height - margin - side, width: side, height: side)
+    color(scene.keyEdge).setFill()
+    NSBezierPath(roundedRect: cap.offsetBy(dx: 0, dy: -depth), xRadius: 46, yRadius: 46).fill()
+    color(scene.key).setFill()
+    NSBezierPath(roundedRect: cap, xRadius: 46, yRadius: 46).fill()
+    let line = CTLineCreateWithAttributedString(NSAttributedString(string: key, attributes: [
+        .font: NSFont.systemFont(ofSize: 124, weight: .medium), .foregroundColor: color(scene.keyInk)
+    ]))
+    let glyph = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+    context.textPosition = CGPoint(x: cap.midX - glyph.midX, y: cap.midY - glyph.midY)
+    CTLineDraw(line, context)
 }
 
-/// Uses as few lines as fit, and among those prefers breaks after punctuation and lines of similar length.
-func balanced(_ string: String, measure: (String) -> CGFloat) -> String {
-    let points = breakPoints(string) + [string.endIndex]
-    var best: (lines: Int, cost: CGFloat, text: String)?
-    func search(from start: String.Index, lines: [String], cost: CGFloat) {
-        for end in points where end > start {
-            let line = string[start..<end].trimmingCharacters(in: .whitespaces)
-            let lineWidth = measure(line)
-            guard lineWidth <= width else { break }
-            var total = cost + pow(1 - lineWidth / width, 2)
-            if end < string.endIndex {
-                if let last = line.last, "，。、！？；：,.!?;:".contains(last) { total -= 0.3 }
-                if let word = line.split(separator: " ").last, listing.ui.hasPrefix("zh") == false, word.count <= 2 { total += 0.1 }
-                search(from: end, lines: lines + [line], cost: total)
-                continue
-            }
-            // Avoids a short word alone on the last line.
-            if !lines.isEmpty, !line.contains(" "), lineWidth < width * 0.4 { total += 0.2 }
-            if best.map({ (lines.count + 1, total) < ($0.lines, $0.cost) }) ?? true {
-                best = (lines.count + 1, total, (lines + [line]).joined(separator: "\n"))
-            }
-        }
+// Headline, its last baseline level with the bottom of the panel. Shrinks only if a line is too wide.
+let available = frame.minX - margin - 70
+let lines = listing.headlines[index].components(separatedBy: "\n")
+func layout(_ size: CGFloat) -> [CTLine] {
+    lines.map {
+        CTLineCreateWithAttributedString(NSAttributedString(string: $0, attributes: [
+            .font: NSFont.systemFont(ofSize: size, weight: .bold), .foregroundColor: color(scene.ink), .kern: -size * 0.015,
+            // The language picks the right Han glyph variants for Chinese and Japanese.
+            NSAttributedString.Key(kCTLanguageAttributeName as String): listing.ui
+        ]))
     }
-    search(from: string.startIndex, lines: [], cost: 0)
-    guard let best else { fatalError("Caption has a word wider than the text column: \(string)") }
-    return best.text
 }
-
-func caption(_ string: String, size: CGFloat, weight: NSFont.Weight, color: NSColor, spacing: CGFloat) -> NSAttributedString {
-    let lines = balanced(string) { text($0, size: size, weight: weight, color: color, spacing: spacing).size().width }
-    return text(lines, size: size, weight: weight, color: color, spacing: spacing)
+var size: CGFloat = 122
+while size > 80, layout(size).contains(where: { CTLineGetTypographicBounds($0, nil, nil, nil) > available }) { size -= 2 }
+for (position, line) in layout(size).enumerated() {
+    context.textPosition = CGPoint(x: margin - 4, y: margin + 6 + CGFloat(lines.count - 1 - position) * size * 1.2)
+    CTLineDraw(line, context)
 }
-let title = caption(content.title, size: 100, weight: .bold, color: ink, spacing: 1.05)
-let body = caption(content.text, size: 46, weight: .regular, color: ink.withAlphaComponent(0.75), spacing: 1.2)
-func height(_ string: NSAttributedString) -> CGFloat {
-    ceil(string.boundingRect(with: NSSize(width: width, height: 2000), options: [.usesLineFragmentOrigin, .usesFontLeading]).height)
-}
-let titleHeight = height(title), bodyHeight = height(body), gap: CGFloat = 44
-let bottom = (canvas.height - titleHeight - gap - bodyHeight) / 2
-title.draw(with: NSRect(x: 150, y: bottom + bodyHeight + gap, width: width, height: titleHeight), options: [.usesLineFragmentOrigin, .usesFontLeading])
-body.draw(with: NSRect(x: 150, y: bottom, width: width, height: bodyHeight), options: [.usesLineFragmentOrigin, .usesFontLeading])
 
 let output = NSBitmapImageRep(cgImage: context.makeImage()!)
 try output.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: arguments[4]))

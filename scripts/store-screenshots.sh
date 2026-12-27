@@ -25,7 +25,7 @@ for locale in "$@"; do
     CLIPNEST_CAPTURE=1 CLIPNEST_PREVIEW="$mode" CLIPNEST_PREVIEW_APPEARANCE="$appearance" \
       CLIPNEST_PREVIEW_LISTING="$(cat "$listing")" "$app" -AppleLanguages "($language)" -AppleAccentColor "$app_accent" \
       >"$work/panel.png" 2>"$work/app.log"
-    "$work/compose" "$listing" "$number" "$work/panel.png" "$output/$locale/$((number + 1)).png" "$appearance"
+    "$work/compose" "$listing" "$number" "$work/panel.png" "$output/$locale/$((number + 1)).png"
     number=$((number + 1))
   done
   echo "$locale"
