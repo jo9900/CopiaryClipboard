@@ -61,4 +61,59 @@ final class ClipboardMonitorTests: XCTestCase {
         monitor.poll()
         XCTAssertEqual(store.entries.map(\.text), ["after clear"])
     }
+
+    func testIgnoredAppsFilesAndTransformedCopies() throws {
+        let suite = "ClipNestTests.\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        let store = HistoryStore(fileURL: directory.appendingPathComponent("history.json"))
+        let pasteboard = NSPasteboard.withUniqueName()
+        defer {
+            pasteboard.releaseGlobally()
+            defaults.removePersistentDomain(forName: suite)
+            try? FileManager.default.removeItem(at: directory)
+        }
+        var frontmost = "com.example.editor"
+        let monitor = ClipboardMonitor(store: store, pasteboard: pasteboard, defaults: defaults) { frontmost }
+        func write(_ text: String) {
+            pasteboard.clearContents()
+            pasteboard.setString(text, forType: .string)
+        }
+        monitor.enable()
+        monitor.ignore("com.example.vault")
+        monitor.ignore("com.example.vault")
+        XCTAssertEqual(ClipboardMonitor(store: store, pasteboard: pasteboard, defaults: defaults).ignoredApps,
+                       ["com.example.vault"])
+
+        frontmost = "com.example.vault"
+        write("secret")
+        monitor.poll()
+        frontmost = "com.example.editor"
+        monitor.poll()
+        XCTAssertTrue(store.entries.isEmpty)
+        // The app that was just left takes precedence over the one now in front.
+        write("secret before switching")
+        monitor.poll(source: "com.example.vault")
+        monitor.poll()
+        XCTAssertTrue(store.entries.isEmpty)
+
+        pasteboard.clearContents()
+        pasteboard.setString("report.pdf", forType: .string)
+        pasteboard.setString("file:///tmp/report.pdf", forType: .fileURL)
+        monitor.poll()
+        XCTAssertTrue(store.entries.isEmpty)
+
+        write("  Two\n lines ")
+        monitor.poll()
+        let entry = try XCTUnwrap(store.entries.first)
+        XCTAssertTrue(monitor.copy(entry, as: .singleLine))
+        XCTAssertEqual(pasteboard.string(forType: .string), "Two lines")
+        monitor.poll()
+        XCTAssertEqual(store.entries, [entry])
+
+        monitor.stopIgnoring("com.example.vault")
+        write("allowed again")
+        monitor.poll(source: "com.example.vault")
+        XCTAssertEqual(store.entries.first?.text, "allowed again")
+    }
 }

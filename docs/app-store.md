@@ -10,14 +10,21 @@ and availability in all 175 countries or regions. Build 2 is linked and its encr
 questionnaire is complete. The owner's review contact details were saved directly
 in App Store Connect. The app is configured to release automatically after approval.
 
-The `docs/screenshots/app-store-light.png` and `app-store-dark.png` files are opaque
-1280 × 800 PNGs composed from actual app-window captures with isolated sample clips.
-The original captures are beside them. To reframe a fresh window capture:
+## Version 1.1.0 listing
+
+Texts for 10 languages are in `docs/store/<locale>.json`, with Simplified and Traditional
+Chinese kept apart. These files are the source for App Store Connect; edit them, not this page.
+Screenshots are in `docs/screenshots/store/<locale>`, 2880 × 1800. The Debug app draws its own
+view with sample clips, so the desktop and the real clipboard are never captured.
 
 ```sh
-swiftc scripts/frame-screenshot.swift -o build/frame-screenshot
-build/frame-screenshot input.png output.png light
+scripts/store-screenshots.sh            # after a Debug build in build/
+python3 scripts/store-listing.py 1.1.0  # shows the plan; --apply writes the draft
 ```
+
+The second script needs `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_KEY_PATH` in the environment. Never
+commit them. It only edits a draft and never submits for review. Before submitting, upload build 4
+and merge `dev` into `release`, because the listing links to the privacy policy on `release`.
 
 ## Rename to Copiary Clipboard (November 2026)
 
@@ -37,7 +44,7 @@ screenshots, and submit the new build with that metadata.
 | Field | Value |
 | --- | --- |
 | Name | Copiary Clipboard (renamed from "ClipNest — Clipboard History" in November 2026 after EU trademark complaint APP287962-F) |
-| Subtitle | A home for your last 20 copies |
+| Subtitle | See `docs/store` |
 | Version / build | 1.0.1 / 3 |
 | Bundle ID | com.jo9900.ClipNest |
 | Category | Productivity |
@@ -47,26 +54,7 @@ screenshots, and submit the new build with that metadata.
 | Support URL | https://github.com/jo9900/CopiaryClipboard/issues |
 | Privacy policy URL | https://github.com/jo9900/CopiaryClipboard/blob/release/docs/privacy.md |
 | Data collection | Data Not Collected; nothing leaves the device |
-| Keywords | clipboard,history,copy,paste,text,links,productivity,menu bar |
-
-## Description
-
-Keep the useful things you copy within reach.
-
-Copiary Clipboard saves your latest 20 text clips and links in a quiet, centered panel. Open
-it with Option–Command–V or the menu bar, search your recent copies, and choose one
-to use again. Your selection goes back onto the clipboard, ready to paste into your app.
-
-- Your latest 20 copies, with older entries removed automatically.
-- Search, arrow-key navigation, and Return to copy.
-- Escape or a click outside to dismiss.
-- Clear all history or delete a single entry.
-- Optional launch at login and pause recording.
-- Local storage, without accounts, analytics, or cloud services.
-- 18 interface languages and regional variants, including Arabic with right-to-left layout.
-
-Supports plain text and links on macOS 13 or later. Copiary Clipboard does not automatically
-type into other apps; press Command–V after choosing your clip.
+| Keywords | See `docs/store` |
 
 ## Review notes
 
