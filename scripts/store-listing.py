@@ -93,6 +93,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("version")
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--texts-only", action="store_true", help="leave the screenshots as they are")
     options = parser.parse_args()
     listings = {path.stem: json.loads(path.read_text("utf-8")) for path in sorted((ROOT / "docs/store").glob("*.json"))}
     images = {locale: sorted((ROOT / "docs/screenshots/store" / locale).glob("*.png")) for locale in listings}
@@ -118,12 +119,11 @@ def main():
     missing = [locale for locale, files in images.items() if len(files) != 3]
     if missing:
         raise SystemExit(f"Screenshots missing: {missing}")
-    # Apple rejects keyboard symbols in listing texts, which would leave the draft half written.
+    # Apple accepts keyboard symbols in the description and release notes, but not here.
     symbols = [locale for locale, listing in listings.items()
-               if any(symbol in listing[key] for symbol in "\u2318\u2325\u21e7\u2303"
-                      for key in ("promotionalText", "description", "whatsNew"))]
+               if any(symbol in listing["promotionalText"] for symbol in "\u2318\u2325\u21e7\u2303")]
     if symbols:
-        raise SystemExit(f"Spell out the keyboard symbols in: {symbols}")
+        raise SystemExit(f"Remove the keyboard symbols from the promotional text in: {symbols}")
 
     if not draft:
         draft = call("POST", "/v1/appStoreVersions", resource(
@@ -144,6 +144,9 @@ def main():
         text = save("appStoreVersionLocalizations", texts.get(locale),
                     {key: listing[key] for key in ("description", "keywords", "promotionalText", "whatsNew")}
                     | {"supportUrl": SUPPORT_URL}, locale, appStoreVersion=("appStoreVersions", draft["id"]))
+        if options.texts_only:
+            print(locale, "texts saved")
+            continue
         sets = call("GET", f"/v1/appStoreVersionLocalizations/{text}/appScreenshotSets?include=appScreenshots&limit=50")["data"]
         desktop = next((item for item in sets if item["attributes"]["screenshotDisplayType"] == "APP_DESKTOP"), None)
         if desktop:
