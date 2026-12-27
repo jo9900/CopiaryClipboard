@@ -118,6 +118,12 @@ def main():
     missing = [locale for locale, files in images.items() if len(files) != 3]
     if missing:
         raise SystemExit(f"Screenshots missing: {missing}")
+    # Apple rejects keyboard symbols in listing texts, which would leave the draft half written.
+    symbols = [locale for locale, listing in listings.items()
+               if any(symbol in listing[key] for symbol in "\u2318\u2325\u21e7\u2303"
+                      for key in ("promotionalText", "description", "whatsNew"))]
+    if symbols:
+        raise SystemExit(f"Spell out the keyboard symbols in: {symbols}")
 
     if not draft:
         draft = call("POST", "/v1/appStoreVersions", resource(
