@@ -22,10 +22,16 @@ for locale in "$@"; do
   for scene in 1:light search:light detail:dark; do
     mode=${scene%%:*}
     appearance=${scene##*:}
-    CLIPNEST_CAPTURE=1 CLIPNEST_PREVIEW="$mode" CLIPNEST_PREVIEW_APPEARANCE="$appearance" \
-      CLIPNEST_PREVIEW_LISTING="$(cat "$listing")" "$app" -AppleLanguages "($language)" -AppleAccentColor "$app_accent" \
-      >"$work/$locale-$mode.png" 2>"$work/app.log"
-    "$work/compose" "$listing" "$number" "$work/$locale-$mode.png" "$output/$locale/$((number + 1)).png"
+    panel="$work/$locale-$mode.png"
+    # The app writes nothing if another window takes the focus, so try again.
+    for _ in 1 2 3; do
+      CLIPNEST_CAPTURE=1 CLIPNEST_PREVIEW="$mode" CLIPNEST_PREVIEW_APPEARANCE="$appearance" \
+        CLIPNEST_PREVIEW_LISTING="$(cat "$listing")" "$app" -AppleLanguages "($language)" -AppleAccentColor "$app_accent" \
+        >"$panel" 2>"$work/app.log"
+      [ -s "$panel" ] && break
+    done
+    [ -s "$panel" ] || { echo "No image for $locale $mode" >&2; exit 1; }
+    "$work/compose" "$listing" "$number" "$panel" "$output/$locale/$((number + 1)).png"
     number=$((number + 1))
   done
   echo "$locale"

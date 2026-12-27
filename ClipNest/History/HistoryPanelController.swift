@@ -119,8 +119,14 @@ final class HistoryPanelController: NSObject, NSWindowDelegate {
     }
 
     #if DEBUG
-    /// Keeps the pointer from showing hover buttons in a rendered image.
-    func ignoreMouse() { panel.ignoresMouseEvents = true }
+    /// Keeps the pointer and keys typed while the panel takes focus from changing a rendered image.
+    func ignoreInput() {
+        panel.ignoresMouseEvents = true
+        shutdown()
+        keyboardMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { _ in nil }
+    }
+
+    var isReadyForImage: Bool { panel.isKeyWindow && panel.firstResponder is NSTextView }
 
     /// Draws the panel's own view into a PNG. Nothing on the screen is captured.
     func writeImage(to file: FileHandle, scale: Int = 3) {
