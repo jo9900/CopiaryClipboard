@@ -23,7 +23,7 @@ python3 scripts/store-listing.py 1.1.0  # shows the plan; --apply writes the dra
 ```
 
 The second script needs `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_KEY_PATH` in the environment. Never
-commit them. It only edits a draft and never submits for review. Before submitting, upload build 4
+commit them. `--texts-only` keeps the screenshots. It only edits a draft and never submits for review. Before submitting, upload build 4
 and merge `dev` into `release`, because the listing links to the privacy policy on `release`.
 
 ## Rename to Copiary Clipboard (November 2026)
