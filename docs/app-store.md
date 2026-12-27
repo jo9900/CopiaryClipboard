@@ -1,7 +1,7 @@
 # Mac App Store preparation
 
-Status as of December 18, 2026: version 1.0.1 (build 3) is **available on the Mac App
-Store**. Version 1.0.0 (build 2) was the first release, in September 2026.
+Status as of December 27, 2026: version 1.1.0 (build 4) is **waiting for review** and goes live
+automatically after approval. Version 1.0.1 (build 3) is available on the Mac App Store. Version 1.0.0 (build 2) was the first release, in September 2026.
 App Store Connect app ID: `6812302284`. Distribution signing and upload succeeded with the owner's team.
 
 Prepared in App Store Connect: English metadata, two current screenshots, Productivity
@@ -23,7 +23,7 @@ python3 scripts/store-listing.py 1.1.0  # shows the plan; --apply writes the dra
 ```
 
 The second script needs `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_KEY_PATH` in the environment. Never
-commit them. It only edits a draft and never submits for review. Before submitting, upload build 4
+commit them. `--texts-only` keeps the screenshots. It only edits a draft and never submits for review. Before submitting, upload build 4
 and merge `dev` into `release`, because the listing links to the privacy policy on `release`.
 
 ## Rename to Copiary Clipboard (November 2026)
@@ -43,7 +43,7 @@ screenshots, and submit the new build with that metadata.
 
 | Field | Value |
 | --- | --- |
-| Name | Copiary Clipboard (renamed from "ClipNest — Clipboard History" in November 2026 after EU trademark complaint APP287962-F) |
+| Name | From 1.1.0, "Copiary - " plus the local search term, see `docs/store`; the installed app stays Copiary Clipboard (renamed from "ClipNest — Clipboard History" in November 2026 after EU trademark complaint APP287962-F) |
 | Subtitle | See `docs/store` |
 | Version / build | 1.0.1 / 3 |
 | Bundle ID | com.jo9900.ClipNest |

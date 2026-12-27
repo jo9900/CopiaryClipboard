@@ -1,11 +1,11 @@
 {
   "ui": "en",
-  "name": "Copiary Clipboard",
-  "subtitle": "Clipboard history with pins",
-  "promotionalText": "Pin the text you paste all the time, copy with Command-1 to Command-9, and choose apps to ignore. New in 1.1.",
-  "description": "Copiary Clipboard remembers the last 20 things you copied, so you can go back and grab one. It works with text and links.\n\nPress Option-Command-V, pick a clip, then paste it with Command-V. You can change the shortcut.\n\nWHAT IT DOES\n• Pin what you paste all the time, such as an address, a signature or a command. Up to 20.\n• Copy any of the first nine clips with Command-1 to Command-9.\n• Search your history, read a long clip in full, or open a link.\n• Copy a clip without extra spaces, on one line, or in upper or lower case.\n• Choose apps to ignore, or pause recording.\n\nPRIVACY\nYour history stays on your Mac. There is no account, no network access and no data collection. Clips that apps mark as private are skipped. Other sensitive text can still be saved, so add your password manager to the ignored apps.\n\nFree and open source. Requires macOS 13 or later.",
-  "keywords": "clipboard,history,copy,paste,pin,snippet,text,links,menu bar,shortcut,pasteboard",
-  "whatsNew": "• Pin up to 20 clips to keep them at the top\n• Copy a clip with Command-1 to Command-9\n• Read the full text of a clip before you use it\n• Choose your own shortcut\n• Choose apps to ignore\n• Fixed: your newest copy could be missing if you opened the panel right away\n• Fixed: copying files in Finder saved their names as text",
+  "name": "Copiary - Clipboard Manager",
+  "subtitle": "Copy & paste history with pins",
+  "promotionalText": "Free, with no ads, no in-app purchases and no network access. Get back any of your last 20 copies, and pin the address or signature you paste all the time.",
+  "description": "Copiary Clipboard remembers the last 20 things you copied, so you can go back and grab one. It works with text and links.\n\nSHORTCUTS\n⌥⌘V – Open or close the panel. You can change this one.\nJust type – Search your history\n↑ ↓ – Move through the list\n↩ – Copy the selected clip, then paste it with ⌘V\n⌘1 to ⌘9 – Copy one of the first nine clips\n⌘P – Pin what you paste all the time, up to 20\n⌘Y – Read the full text\n⌘O – Open a link\n⌘⌫ – Delete the selected clip\n⌘, – Open settings\nEsc or ⌘W – Close the panel\n\nPRIVACY\nYour history stays on your Mac. There is no account, no network access and no data collection. Clips that apps mark as private are skipped. Other sensitive text can still be saved, so add your password manager to the ignored apps.\n\nAvailable in 18 languages, including English, Spanish, French, German, Portuguese, Russian, Arabic, Japanese, Korean, and Simplified and Traditional Chinese.\n\nFree and open source. Requires macOS 13 or later.",
+  "keywords": "pasteboard,snippet,text,link,shortcut,hotkey,menu bar,keyboard,recent,multiple,offline,phrases",
+  "whatsNew": "• Pin up to 20 clips to keep them at the top\n• Copy a clip with ⌘1 to ⌘9\n• Read the full text of a clip before you use it\n• Choose your own shortcut\n• Choose apps to ignore\n• Fixed: your newest copy could be missing if you opened the panel right away\n• Fixed: copying files in Finder saved their names as text",
   "sampleClips": [
     "Agenda for Thursday\n\n1. Go over the budget\n2. Pick photos for the new page\n3. Decide who brings coffee",
     "https://www.example.com/tickets/1042",
