@@ -1,10 +1,10 @@
 {
   "ui": "fr",
-  "name": "Copiary Clipboard",
-  "subtitle": "Historique du presse-papiers",
+  "name": "Copiary - Presse-papiers",
+  "subtitle": "Historique du copier-coller",
   "promotionalText": "Gratuit, sans publicité, sans achats intégrés et sans accès au réseau. Retrouvez vos 20 dernières copies et épinglez l’adresse ou la signature que vous collez souvent.",
   "description": "Copiary Clipboard garde les 20 derniers textes et liens que vous avez copiés, au cas où vous en auriez encore besoin.\n\nRACCOURCIS\n⌥⌘V – Ouvrir ou fermer la fenêtre. Ce raccourci est modifiable.\nSaisie directe – Chercher dans l’historique\n↑ ↓ – Parcourir la liste\n↩ – Copier l’élément choisi, à coller ensuite avec ⌘V\n⌘1 à ⌘9 – Copier l’un des neuf premiers éléments\n⌘P – Épingler ce que vous collez souvent, jusqu’à 20 éléments\n⌘Y – Lire le texte en entier\n⌘O – Ouvrir un lien\n⌘⌫ – Supprimer l’élément choisi\n⌘, – Ouvrir les réglages\nÉchap ou ⌘W – Fermer la fenêtre\n\nCONFIDENTIALITÉ\nL’historique reste sur votre Mac. Pas de compte, pas d’accès au réseau, pas de collecte de données. Ce que les autres apps signalent comme privé est ignoré. D’autres textes sensibles peuvent être enregistrés : ajoutez votre gestionnaire de mots de passe aux apps ignorées.\n\nDisponible en 18 langues, dont le français, l’anglais, l’espagnol, l’allemand, le portugais, le russe, l’arabe, le japonais, le coréen et le chinois simplifié et traditionnel.\n\nGratuit et open source. Nécessite macOS 13 ou une version ultérieure.",
-  "keywords": "presse-papiers,historique,copier,coller,épingler,texte,liens,barre des menus,raccourci,clipboard",
+  "keywords": "presse papier,gestionnaire,épingler,texte,liens,extraits,raccourci,barre des menus,clipboard,manager",
   "whatsNew": "• Épinglez jusqu’à 20 éléments en haut de la liste\n• Copiez avec ⌘1 à ⌘9\n• Lisez le texte complet avant de l’utiliser\n• Choisissez votre raccourci\n• Choisissez les apps à ignorer\n• Corrigé : la dernière copie pouvait manquer si vous ouvriez la fenêtre aussitôt\n• Corrigé : la copie de fichiers dans le Finder enregistrait leur nom comme du texte",
   "sampleClips": [
     "Réunion de jeudi\n\n1. Revoir le budget\n2. Choisir les photos de la nouvelle page\n3. Décider qui apporte le café",

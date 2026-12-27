@@ -43,7 +43,7 @@ screenshots, and submit the new build with that metadata.
 
 | Field | Value |
 | --- | --- |
-| Name | Copiary Clipboard (renamed from "ClipNest — Clipboard History" in November 2026 after EU trademark complaint APP287962-F) |
+| Name | From 1.1.0, "Copiary - " plus the local search term, see `docs/store`; the installed app stays Copiary Clipboard (renamed from "ClipNest — Clipboard History" in November 2026 after EU trademark complaint APP287962-F) |
 | Subtitle | See `docs/store` |
 | Version / build | 1.0.1 / 3 |
 | Bundle ID | com.jo9900.ClipNest |
