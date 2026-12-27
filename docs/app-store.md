@@ -1,7 +1,7 @@
 # Mac App Store preparation
 
-Status as of December 18, 2026: version 1.0.1 (build 3) is **available on the Mac App
-Store**. Version 1.0.0 (build 2) was the first release, in September 2026.
+Status as of December 27, 2026: version 1.1.0 (build 4) is **waiting for review** and goes live
+automatically after approval. Version 1.0.1 (build 3) is available on the Mac App Store. Version 1.0.0 (build 2) was the first release, in September 2026.
 App Store Connect app ID: `6812302284`. Distribution signing and upload succeeded with the owner's team.
 
 Prepared in App Store Connect: English metadata, two current screenshots, Productivity
