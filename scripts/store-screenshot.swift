@@ -76,11 +76,11 @@ for (position, key) in scene.keys.enumerated() {
     CTLineDraw(line, context)
 }
 
-// Headline, its last baseline level with the bottom of the panel. Shrinks only if a line is too wide.
+// Headline, its last baseline level with the bottom of the panel. One size for all scenes of a language,
+// smaller only if one of its lines is too wide.
 let available = frame.minX - margin - 70
-let lines = listing.headlines[index].components(separatedBy: "\n")
-func layout(_ size: CGFloat) -> [CTLine] {
-    lines.map {
+func layout(_ headline: String, _ size: CGFloat) -> [CTLine] {
+    headline.components(separatedBy: "\n").map {
         CTLineCreateWithAttributedString(NSAttributedString(string: $0, attributes: [
             .font: NSFont.systemFont(ofSize: size, weight: .bold), .foregroundColor: color(scene.ink), .kern: -size * 0.015,
             // The language picks the right Han glyph variants for Chinese and Japanese.
@@ -89,8 +89,10 @@ func layout(_ size: CGFloat) -> [CTLine] {
     }
 }
 var size: CGFloat = 122
-while size > 80, layout(size).contains(where: { CTLineGetTypographicBounds($0, nil, nil, nil) > available }) { size -= 2 }
-for (position, line) in layout(size).enumerated() {
+while size > 80, listing.headlines.flatMap({ layout($0, size) })
+    .contains(where: { CTLineGetTypographicBounds($0, nil, nil, nil) > available }) { size -= 2 }
+let lines = layout(listing.headlines[index], size)
+for (position, line) in lines.enumerated() {
     context.textPosition = CGPoint(x: margin - 4, y: margin + 6 + CGFloat(lines.count - 1 - position) * size * 1.2)
     CTLineDraw(line, context)
 }
